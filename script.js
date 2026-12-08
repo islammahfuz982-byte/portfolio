@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', () => {
         let current = '';
+
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
             if (window.scrollY >= (sectionTop - 130)) {
@@ -20,49 +21,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-function filterSkills(category, btnElement) {
-    const buttons = document.querySelectorAll('.filter-btn');
-    buttons.forEach(btn => btn.classList.remove('active'));
-    btnElement.classList.add('active');
-
-    const cards = document.querySelectorAll('.skill-card');
-    cards.forEach(card => {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
-            card.style.display = 'block';
-        } else {
-            card.style.display = 'none';
-        }
-    });
+function openModal(id) {
+    document.getElementById(id).style.display = 'flex';
 }
 
-function toggleTimeline(element) {
-    element.classList.toggle('open');
+function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
 }
 
-function openModal(modalId) {
-    document.getElementById(modalId).style.display = 'flex';
-}
-
-function closeModal(modalId) {
-    document.getElementById(modalId).style.display = 'none';
-}
-
-function closeModalOnBg(event, modalId) {
-    if (event.target.id === modalId) {
-        closeModal(modalId);
+function closeBgModal(event, id) {
+    if (event.target.id === id) {
+        closeModal(id);
     }
+}
+
+function toggleTimeline(card) {
+    card.classList.toggle('open');
 }
 
 function copyEmail() {
     const email = document.getElementById('emailText').innerText;
     navigator.clipboard.writeText(email);
-    alert('Email copied to clipboard: ' + email);
+    alert('Email copied: ' + email);
 }
 
-function handleFormSubmit(event) {
+function submitContactForm(event) {
     event.preventDefault();
-    const name = document.getElementById('senderName').value;
-    const status = document.getElementById('formStatus');
-    status.innerText = `Thank you, ${name}! Your message has been sent.`;
+    const name = document.getElementById('userName').value;
+    const feedback = document.getElementById('formFeedback');
+    feedback.innerText = `Thank you, ${name}! Your message has been received.`;
     event.target.reset();
 }
