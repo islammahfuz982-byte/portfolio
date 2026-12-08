@@ -1,15 +1,12 @@
-// Navigation link active state highlight on scroll
 document.addEventListener('DOMContentLoaded', () => {
     const sections = document.querySelectorAll('section');
     const navLinks = document.querySelectorAll('.nav-links a');
 
     window.addEventListener('scroll', () => {
         let current = '';
-
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (pageYOffset >= (sectionTop - 120)) {
+            if (window.scrollY >= (sectionTop - 130)) {
                 current = section.getAttribute('id');
             }
         });
@@ -22,3 +19,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+function openModal(modalId) {
+    document.getElementById(modalId).style.display = 'flex';
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).style.display = 'none';
+}
+
+function closeModalOnBg(event, modalId) {
+    if (event.target.id === modalId) {
+        closeModal(modalId);
+    }
+}
+
+function copyEmail() {
+    const email = document.getElementById('emailText').innerText;
+    navigator.clipboard.writeText(email);
+    alert('Email copied: ' + email);
+}
+
+function handleFormSubmit(event) {
+    event.preventDefault();
+    const name = document.getElementById('senderName').value;
+    const status = document.getElementById('formStatus');
+    status.innerText = `Thank you, ${name}! Your message has been recorded.`;
+    event.target.reset();
+}
