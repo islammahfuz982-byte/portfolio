@@ -19,7 +19,7 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Leadership</a></li>
+                <li><a href="#experience">Activities</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#contact" class="btn-nav">Contact</a></li>
             </ul>
@@ -27,19 +27,20 @@
     </header>
 
     <main class="container">
+        <!-- Hero Section -->
         <section id="hero" class="hero-section">
             <div class="hero-content">
-                <div class="availability-badge">
-                    <span class="pulse-dot"></span> Open to Internships &amp; Collaborations
-                </div>
-                <p class="tagline">Hello, I'm</p>
+                <div class="status-pill"><span class="dot"></span> Open to Internships &amp; Tech Collaborations</div>
+                <p class="tagline">Hello World, I'm</p>
                 <h1 class="name">Kazi Mahfuz Islam</h1>
-                <h2 class="subtext">CSE Undergraduate · Aspiring Data Engineer &amp; UI/UX Designer</h2>
+                <h2 class="subtext">Undergrad CSE Student · Aspiring Data Engineer &amp; UI/UX Designer</h2>
                 <p class="bio">
-                    A passionate Computer Science &amp; Engineering student at <strong>BAIUST</strong>. I specialize in algorithmic problem-solving with <strong>C++</strong>, building structured <strong>Data Engineering</strong> workflows in Python, and crafting intuitive, modern <strong>UI/UX</strong> interfaces.
+                    Undergraduate student at Bangladesh Army International University of Science and Technology (BAIUST). 
+                    I enjoy solving algorithmic problems using <strong>C++</strong>, building scalable <strong>data pipelines</strong>, 
+                    and crafting modern, user-friendly digital interfaces.
                 </p>
 
-                <div class="social-links">
+                <div class="social-bar">
                     <a href="https://github.com/islammahfuz982-byte" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
                     <a href="https://www.linkedin.com/in/mahfuz-islam-01b422280" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                     <a href="https://www.facebook.com/islammahfuz982" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -48,8 +49,8 @@
                 </div>
 
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">Explore Projects</a>
-                    <button onclick="openModal('resumeModal')" class="btn btn-secondary"><i class="fas fa-file-alt"></i> Quick CV Summary</button>
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <button onclick="openModal('cvModal')" class="btn btn-secondary"><i class="fas fa-id-card"></i> Quick Profile</button>
                 </div>
             </div>
             <div class="hero-image-wrapper">
@@ -57,227 +58,202 @@
             </div>
         </section>
 
+        <!-- About Me Section -->
         <section id="about" class="section">
             <h2 class="section-title"><span class="number">01.</span> About Me</h2>
-            <div class="about-grid">
+            <div class="about-layout">
                 <div class="about-content">
                     <p>
-                        I am currently pursuing a B.Sc. in Computer Science &amp; Engineering (3rd Year, 2nd Semester) at <strong>Bangladesh Army International University of Science and Technology (BAIUST)</strong>. My academic journey blends strong core programming fundamentals with hands-on system design.
+                        I am currently in my <strong>3rd Year, 2nd Semester</strong> pursuing a B.Sc. in Computer Science &amp; Engineering at BAIUST. 
+                        My journey in technology involves competitive problem solving, core computer science fundamentals, and working on multi-disciplinary engineering projects.
                     </p>
                     <p>
-                        From writing clean, high-performance <strong>C++</strong> code and automating CSV/SQL data pipelines in <strong>Python</strong>, to designing user-friendly web layouts and embedded IoT prototypes—I focus on building practical solutions that bridge backend logic with clean visual design.
+                        I have a strong inclination toward <strong>Data Engineering</strong> workflows—extracting, cleaning, and transforming structured data—paired with a creative mindset for <strong>UI/UX Design</strong> to build functional, visually appealing digital experiences.
                     </p>
                 </div>
-                <div class="stats-box">
-                    <div class="stat-item" onclick="document.getElementById('education').scrollIntoView()">
-                        <h3>3.2</h3>
-                        <p>Year &amp; Semester</p>
+                <div class="highlight-grid">
+                    <div class="highlight-box" onclick="document.getElementById('education').scrollIntoView()">
+                        <span class="hl-num">3.2</span>
+                        <span class="hl-label">Year &amp; Semester</span>
                     </div>
-                    <div class="stat-item" onclick="document.getElementById('education').scrollIntoView()">
-                        <h3>5.00</h3>
-                        <p>SSC &amp; HSC GPA</p>
+                    <div class="highlight-box" onclick="document.getElementById('education').scrollIntoView()">
+                        <span class="hl-num">5.00</span>
+                        <span class="hl-label">SSC &amp; HSC GPA</span>
                     </div>
-                    <div class="stat-item" onclick="document.getElementById('projects').scrollIntoView()">
-                        <h3>10+</h3>
-                        <p>Lab &amp; Team Projects</p>
+                    <div class="highlight-box" onclick="document.getElementById('projects').scrollIntoView()">
+                        <span class="hl-num">10+</span>
+                        <span class="hl-label">Academic Projects</span>
                     </div>
-                    <div class="stat-item" onclick="document.getElementById('experience').scrollIntoView()">
-                        <h3>Exec</h3>
-                        <p>BAIUST Computer Club</p>
+                    <div class="highlight-box" onclick="document.getElementById('experience').scrollIntoView()">
+                        <span class="hl-num">Exec</span>
+                        <span class="hl-label">Computer Club</span>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Skills Section -->
         <section id="skills" class="section">
-            <div class="section-header-flex">
-                <h2 class="section-title"><span class="number">02.</span> Technical Skills</h2>
-                <div class="filter-tabs">
-                    <button class="filter-btn active" onclick="filterSkills('all', this)">All</button>
-                    <button class="filter-btn" onclick="filterSkills('lang', this)">Languages</button>
-                    <button class="filter-btn" onclick="filterSkills('data', this)">Data &amp; Systems</button>
-                    <button class="filter-btn" onclick="filterSkills('web', this)">Web &amp; UI/UX</button>
-                </div>
-            </div>
-
+            <h2 class="section-title"><span class="number">02.</span> Technical Skills <span class="hint-text">(Click any card for details)</span></h2>
             <div class="skills-grid">
-                <div class="skill-card" data-category="lang">
-                    <h3><i class="fas fa-code"></i> Core Programming</h3>
+                <div class="skill-card interactive-card" onclick="openModal('skillModal1')">
+                    <div class="card-top-row">
+                        <h3>Core Languages</h3>
+                        <i class="fas fa-expand-alt card-icon"></i>
+                    </div>
                     <div class="badge-container">
                         <span class="badge highlight">C++ (Preferred)</span>
                         <span class="badge">C</span>
                         <span class="badge">Python</span>
                         <span class="badge">SQL</span>
-                        <span class="badge">Object-Oriented Programming</span>
-                        <span class="badge">Data Structures &amp; Algorithms</span>
                     </div>
                 </div>
-
-                <div class="skill-card" data-category="data">
-                    <h3><i class="fas fa-database"></i> Data Engineering &amp; Networks</h3>
+                <div class="skill-card interactive-card" onclick="openModal('skillModal2')">
+                    <div class="card-top-row">
+                        <h3>Data &amp; Systems</h3>
+                        <i class="fas fa-expand-alt card-icon"></i>
+                    </div>
                     <div class="badge-container">
-                        <span class="badge highlight">Data Pipelines &amp; ETL</span>
+                        <span class="badge">Data Engineering</span>
+                        <span class="badge">DSA</span>
                         <span class="badge">MySQL</span>
-                        <span class="badge">CSV / Pandas Processing</span>
                         <span class="badge">Cisco Packet Tracer</span>
-                        <span class="badge">Arduino &amp; IoT Prototyping</span>
-                        <span class="badge">Git &amp; GitHub</span>
+                        <span class="badge">Git / GitHub</span>
                     </div>
                 </div>
-
-                <div class="skill-card" data-category="web">
-                    <h3><i class="fas fa-layer-group"></i> Web &amp; UI/UX Design</h3>
+                <div class="skill-card interactive-card" onclick="openModal('skillModal3')">
+                    <div class="card-top-row">
+                        <h3>Web &amp; UI/UX</h3>
+                        <i class="fas fa-expand-alt card-icon"></i>
+                    </div>
                     <div class="badge-container">
-                        <span class="badge highlight">UI/UX Wireframing</span>
-                        <span class="badge">Figma Prototyping</span>
                         <span class="badge">HTML5</span>
-                        <span class="badge">CSS3 (Flexbox &amp; Grid)</span>
-                        <span class="badge">JavaScript (DOM &amp; ES6)</span>
-                        <span class="badge">Responsive Design</span>
+                        <span class="badge">CSS3</span>
+                        <span class="badge">JavaScript</span>
+                        <span class="badge">Figma</span>
+                        <span class="badge">Wireframing</span>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- Projects Section -->
         <section id="projects" class="section">
-            <h2 class="section-title"><span class="number">03.</span> Featured Projects <span class="click-hint">(Click any project for case study)</span></h2>
+            <h2 class="section-title"><span class="number">03.</span> Featured Projects <span class="hint-text">(Click any project for case study)</span></h2>
             <div class="project-list">
                 
-                <article class="project-card" onclick="openModal('modal1')">
+                <article class="project-card interactive-card" onclick="openModal('projModal1')">
                     <div>
-                        <div class="project-top">
-                            <span class="project-type">Core C++ &amp; OOP</span>
-                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        <div class="project-header">
+                            <div class="card-top-row">
+                                <span class="project-type">Academic Project</span>
+                                <i class="fas fa-arrow-up-right-from-square card-icon"></i>
+                            </div>
+                            <h3>Student Record Management System</h3>
                         </div>
-                        <h3>Student Record Management System</h3>
                         <p class="project-desc">
-                            A console-based database application engineered in C++ using Object-Oriented Programming and binary file handling for fast, persistent CRUD operations.
+                            A console-based data management application developed in C++ applying object-oriented design and file-handling mechanisms for secure CRUD operations.
                         </p>
                     </div>
-                    <div class="project-footer">
-                        <div class="project-tags">
-                            <span>C++</span>
-                            <span>File I/O</span>
-                            <span>OOP</span>
-                        </div>
-                        <span class="read-more">Details &rarr;</span>
+                    <div class="project-tags">
+                        <span>C++</span>
+                        <span>File I/O</span>
+                        <span>OOP</span>
                     </div>
                 </article>
 
-                <article class="project-card" onclick="openModal('modal2')">
+                <article class="project-card interactive-card" onclick="openModal('projModal2')">
                     <div>
-                        <div class="project-top">
-                            <span class="project-type">Data Engineering &amp; Python</span>
-                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        <div class="project-header">
+                            <div class="card-top-row">
+                                <span class="project-type">Data &amp; Python Project</span>
+                                <i class="fas fa-arrow-up-right-from-square card-icon"></i>
+                            </div>
+                            <h3>Automated Data Analysis &amp; Visualizer</h3>
                         </div>
-                        <h3>Automated Data Pipeline &amp; Analyzer</h3>
                         <p class="project-desc">
-                            Python-driven ETL script that ingests raw CSV datasets, cleans missing entries, standardizes formats, and outputs analytical summary reports.
+                            Built as part of coursework and professional certifications; processes datasets using Python scripts to generate statistical summaries and automated reporting.
                         </p>
                     </div>
-                    <div class="project-footer">
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>ETL</span>
-                            <span>Automation</span>
-                        </div>
-                        <span class="read-more">Details &rarr;</span>
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>CSV/Data Parsing</span>
+                        <span>Automation</span>
                     </div>
                 </article>
 
-                <article class="project-card" onclick="openModal('modal3')">
+                <article class="project-card interactive-card" onclick="openModal('projModal3')">
                     <div>
-                        <div class="project-top">
-                            <span class="project-type">IoT &amp; Microprocessor</span>
-                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        <div class="project-header">
+                            <div class="card-top-row">
+                                <span class="project-type">IoT &amp; Microprocessor</span>
+                                <i class="fas fa-arrow-up-right-from-square card-icon"></i>
+                            </div>
+                            <h3>Forklift Collision Avoidance System</h3>
                         </div>
-                        <h3>Forklift Collision Avoidance System</h3>
                         <p class="project-desc">
-                            Edge-processed proximity detection prototype using Ultra-Wideband (UWB) and ultrasonic sensing to prevent blind-spot industrial collisions.
+                            Edge-processed proximity detection system using Ultra-Wideband (UWB) and ultrasonic sensing to prevent blind-spot industrial collisions.
                         </p>
                     </div>
-                    <div class="project-footer">
-                        <div class="project-tags">
-                            <span>Embedded C</span>
-                            <span>Arduino</span>
-                            <span>UWB/IoT</span>
-                        </div>
-                        <span class="read-more">Details &rarr;</span>
-                    </div>
-                </article>
-
-                <article class="project-card" onclick="openModal('modal4')">
-                    <div>
-                        <div class="project-top">
-                            <span class="project-type">Web &amp; UI/UX</span>
-                            <i class="fas fa-arrow-up-right-from-square"></i>
-                        </div>
-                        <h3>Interactive Personal Portfolio</h3>
-                        <p class="project-desc">
-                            A responsive, dark-themed developer portfolio built from scratch with semantic HTML5, modern CSS Grid/Flexbox, and vanilla JavaScript.
-                        </p>
-                    </div>
-                    <div class="project-footer">
-                        <div class="project-tags">
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>JavaScript</span>
-                        </div>
-                        <span class="read-more">Details &rarr;</span>
+                    <div class="project-tags">
+                        <span>Embedded C</span>
+                        <span>Arduino</span>
+                        <span>IoT</span>
                     </div>
                 </article>
 
             </div>
         </section>
 
+        <!-- Leadership & Activities Section -->
         <section id="experience" class="section">
-            <h2 class="section-title"><span class="number">04.</span> Leadership &amp; Activities <span class="click-hint">(Click item to expand)</span></h2>
+            <h2 class="section-title"><span class="number">04.</span> Leadership &amp; Competitions <span class="hint-text">(Click to expand details)</span></h2>
             <div class="timeline">
                 
-                <div class="timeline-item clickable-timeline" onclick="toggleTimeline(this)">
-                    <div class="timeline-date">Executive Leadership · BAIUST Computer Club</div>
+                <div class="timeline-item interactive-timeline" onclick="toggleTimeline(this)">
+                    <div class="timeline-date">Active Term · Click to expand</div>
                     <div class="timeline-content">
-                        <h3>Executive Member <i class="fas fa-chevron-down toggle-icon"></i></h3>
-                        <p class="short-text">
-                            Spearheaded event coordination, technical workshops, and intra-university programming contests at BAIUST.
+                        <h3>Executive Member · BAIUST Computer Club <i class="fas fa-chevron-down arrow-icon"></i></h3>
+                        <p>
+                            Actively contributed to organizing regional events, tech seminars, and competitive programming bootcamps. Coordinated logistic operations and event flow across university technical workshops.
                         </p>
-                        <div class="extra-details">
+                        <div class="timeline-extra">
                             <ul>
-                                <li>Managed logistics and scheduling for departmental tech fests and seminars.</li>
-                                <li>Mentored junior students in introductory C/C++ programming and Git workflows.</li>
-                                <li>Collaborated with faculty advisors to execute smooth campus-wide IT events.</li>
+                                <li>Managed event scheduling and coordination for departmental tech fests.</li>
+                                <li>Assisted junior students in C/C++ programming and Git workflows.</li>
+                                <li>Collaborated with faculty and student teams to run campus IT workshops.</li>
                             </ul>
                         </div>
                     </div>
                 </div>
 
-                <div class="timeline-item clickable-timeline" onclick="toggleTimeline(this)">
-                    <div class="timeline-date">Competitions &amp; Hackathons</div>
+                <div class="timeline-item interactive-timeline" onclick="toggleTimeline(this)">
+                    <div class="timeline-date">Competitions · Click to expand</div>
                     <div class="timeline-content">
-                        <h3>CSE Fest Hackathon &amp; Contest Participant <i class="fas fa-chevron-down toggle-icon"></i></h3>
-                        <p class="short-text">
-                            Active competitor in algorithmic programming contests and rapid-prototyping hackathons.
+                        <h3>CSE Fest &amp; Hackathon Participant <i class="fas fa-chevron-down arrow-icon"></i></h3>
+                        <p>
+                            Participated in inter-university and departmental hackathons, ideating solutions under time-constrained sprint environments and showcasing teamwork.
                         </p>
-                        <div class="extra-details">
+                        <div class="timeline-extra">
                             <ul>
-                                <li>Solved time-constrained algorithmic problems focusing on time and space complexity.</li>
-                                <li>Worked in agile student teams to pitch UI/UX prototypes and software concepts during CSE Fest.</li>
+                                <li>Solved algorithmic problems under strict time constraints using C++.</li>
+                                <li>Designed functional UI/UX prototypes and pitched technical solutions during CSE Fest.</li>
                             </ul>
                         </div>
                     </div>
                 </div>
 
-                <div class="timeline-item clickable-timeline" onclick="toggleTimeline(this)">
-                    <div class="timeline-date">Certifications &amp; Continuous Learning</div>
+                <div class="timeline-item interactive-timeline" onclick="toggleTimeline(this)">
+                    <div class="timeline-date">Certified · Click to expand</div>
                     <div class="timeline-content">
-                        <h3>Python Programming &amp; Data Foundations <i class="fas fa-chevron-down toggle-icon"></i></h3>
-                        <p class="short-text">
-                            Earned verified certificates in Python scripting, structured data analysis, and UI/UX design principles.
+                        <h3>Python &amp; Specialized Course Certifications <i class="fas fa-chevron-down arrow-icon"></i></h3>
+                        <p>
+                            Successfully completed accredited foundational courses in Python programming, algorithmic data processing, and modern computational concepts.
                         </p>
-                        <div class="extra-details">
+                        <div class="timeline-extra">
                             <ul>
-                                <li>Completed hands-on modules covering file parsing, data structures, and automation scripts.</li>
-                                <li>Applied UI/UX wireframing standards in Figma for web technology lab projects.</li>
+                                <li>Completed structured modules in Python data parsing, automation, and visualization.</li>
+                                <li>Applied UI/UX wireframing standards in Figma for web engineering projects.</li>
                             </ul>
                         </div>
                     </div>
@@ -286,35 +262,232 @@
             </div>
         </section>
 
+        <!-- Education Section -->
         <section id="education" class="section">
-            <h2 class="section-title"><span class="number">05.</span> Education</h2>
+            <h2 class="section-title"><span class="number">05.</span> Education <span class="hint-text">(Click card for details)</span></h2>
             <div class="education-grid">
-                <div class="edu-card current">
-                    <span class="edu-year">2024 – Present (Ongoing)</span>
+                
+                <div class="edu-card current interactive-card" onclick="openModal('eduModal1')">
+                    <div class="card-top-row">
+                        <span class="edu-year">2024 – Present (Ongoing)</span>
+                        <i class="fas fa-info-circle card-icon"></i>
+                    </div>
                     <h3>B.Sc. in Computer Science &amp; Engineering</h3>
                     <p class="institution">Bangladesh Army International University of Science and Technology (BAIUST)</p>
                     <p class="edu-status">Currently in 3rd Year, 2nd Semester</p>
                 </div>
 
-                <div class="edu-card">
-                    <span class="edu-year">Passing Year: 2021</span>
+                <div class="edu-card interactive-card" onclick="openModal('eduModal2')">
+                    <div class="card-top-row">
+                        <span class="edu-year">Passing Year: 2021</span>
+                        <i class="fas fa-info-circle card-icon"></i>
+                    </div>
                     <h3>Higher Secondary Certificate (HSC)</h3>
                     <p class="institution">Cumilla Government College</p>
                     <p class="edu-result">Result: <strong>GPA 5.00</strong> (Science)</p>
                 </div>
 
-                <div class="edu-card">
-                    <span class="edu-year">Passing Year: 2019</span>
+                <div class="edu-card interactive-card" onclick="openModal('eduModal3')">
+                    <div class="card-top-row">
+                        <span class="edu-year">Passing Year: 2019</span>
+                        <i class="fas fa-info-circle card-icon"></i>
+                    </div>
                     <h3>Secondary School Certificate (SSC)</h3>
                     <p class="institution">Cumilla High School</p>
                     <p class="edu-result">Result: <strong>GPA 5.00</strong> (Science)</p>
                 </div>
+
             </div>
         </section>
 
+        <!-- Contact Section -->
         <section id="contact" class="section contact-section">
             <h2 class="section-title"><span class="number">06.</span> Get In Touch</h2>
-            <div class="contact-wrapper">
-                <div class="contact-details">
+            <div class="contact-grid">
+                <div class="contact-box">
                     <p class="contact-desc">
-                        Looking to collaborate on a Data Engineering project, UI/UX design,
+                        Feel free to reach out for collaborations, academic inquiries, Data Engineering or UI/UX projects. My inbox and socials are always open.
+                    </p>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> <span id="emailText">mahfuz.baiust@gmail.com</span> <button onclick="copyEmail()" class="copy-btn">Copy</button></p>
+                        <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/8801590009362" target="_blank" class="social-text-link">+880 1590-009362 (WhatsApp)</a></p>
+                        <p><i class="fas fa-map-marker-alt"></i> BAIUST, Cumilla Cantonment, Cumilla</p>
+                    </div>
+                    <div class="social-bar">
+                        <a href="https://github.com/islammahfuz982-byte" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/mahfuz-islam-01b422280" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.facebook.com/islammahfuz982" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/8801590009362" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <form class="contact-form-box" onsubmit="submitContactForm(event)">
+                    <h3>Send a Direct Message</h3>
+                    <input type="text" id="userName" placeholder="Your Name" required>
+                    <input type="email" id="userEmail" placeholder="Your Email" required>
+                    <textarea id="userMessage" rows="4" placeholder="Write your message here..." required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <p id="formFeedback" class="feedback-msg"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Designed &amp; Developed by <strong>Kazi Mahfuz Islam</strong> · &copy; 2026</p>
+    </footer>
+
+    <!-- Interactive Modals -->
+    <div id="cvModal" class="modal" onclick="closeBgModal(event, 'cvModal')">
+        <div class="modal-card">
+            <span class="modal-close" onclick="closeModal('cvModal')">&times;</span>
+            <span class="project-type">Executive Profile</span>
+            <h3>Kazi Mahfuz Islam</h3>
+            <p><strong>Degree:</strong> B.Sc. in Computer Science &amp; Engineering (3rd Year, 2nd Semester) at BAIUST.</p>
+            <p><strong>Focus Areas:</strong> Algorithmic Programming (C++), Data Engineering Pipelines (Python/SQL), Network Simulation, and UI/UX Prototyping.</p>
+            <ul>
+                <li><strong>Leadership:</strong> Executive Member, BAIUST Computer Club</li>
+                <li><strong>Academic Record:</strong> GPA 5.00 in both SSC (2019) &amp; HSC (2021)</li>
+                <li><strong>Direct WhatsApp:</strong> +880 1590-009362</li>
+            </ul>
+            <div class="modal-actions">
+                <a href="https://www.linkedin.com/in/mahfuz-islam-01b422280" target="_blank" class="btn btn-primary">LinkedIn Profile</a>
+                <a href="https://github.com/islammahfuz982-byte" target="_blank" class="btn btn-secondary">GitHub Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="skillModal1" class="modal" onclick="closeBgModal(event, 'skillModal1')">
+        <div class="modal-card">
+            <span class="modal-close" onclick="closeModal('skillModal1')">&times;</span>
+            <span class="project-type">Technical Competency</span>
+            <h3>Core Programming Languages</h3>
+            <p>Strong command over structured and object-oriented programming paradigms with emphasis on memory efficiency and clean logic.</p>
+            <ul>
+                <li><strong>C++ (Primary):</strong> STL, OOP, File Streams, and Competitive Programming.</li>
+                <li><strong>Python:</strong> Scripting, Data Cleaning, Automation, and Analytical Reporting.</li>
+                <li><strong>SQL:</strong> Relational schema design, complex joins, and database querying.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="skillModal2" class="modal" onclick="closeBgModal(event, 'skillModal2')">
+        <div class="modal-card">
+            <span class="modal-close" onclick="closeModal('skillModal2')">&times;</span>
+            <span class="project-type">Technical Competency</span>
+            <h3>Data Engineering &amp; Systems</h3>
+            <p>Hands-on academic experience in structuring data workflows, network topologies, and version control.</p>
+            <ul>
+                <li><strong>Data Workflows:</strong> Extracting, transforming, and validating structured CSV/SQL datasets.</li>
+                <li><strong>Networking:</strong> Routing, switching, and subnetting labs using Cisco Packet Tracer.</li>
+                <li><strong>Version Control:</strong> Repository management and collaborative workflows via Git &amp; GitHub.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="skillModal3" class="modal" onclick="closeBgModal(event, 'skillModal3')">
+        <div class="modal-card">
+            <span class="modal-close" onclick="closeModal('skillModal3')">&times;</span>
+            <span class="project-type">Technical Competency</span>
+            <h3>Web Technologies &amp; UI/UX</h3>
+            <p>Passionate about crafting clean, accessible user interfaces backed by semantic web standards.</p>
+            <ul>
+                <li><strong>UI/UX Design:</strong> Wireframing, user flows, and interactive prototyping in Figma.</li>
+                <li><strong>Frontend Development:</strong> Semantic HTML5, CSS3 (Grid/Flexbox), and interactive JavaScript.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="projModal1" class="modal" onclick="closeBgModal(event, 'projModal1')">
+        <div class="modal-card">
+            <span class="modal-close" onclick="closeModal('projModal1')">&times;</span>
+            <span class="project-type">Case Study · C++ &amp; OOP</span>
+            <h3>Student Record Management System</h3>
+            <p>Designed to manage university student profiles efficiently using C++ Object-Oriented principles and binary file handling without external database dependencies.</p>
+            <ul>
+                <li>Supports Create, Read, Update, and Delete (CRUD) operations</li>
+                <li>Fast search indexing by Student ID and Department</li>
+                <li>Persistent binary file storage (`fstream`)</li>
+            </ul>
+            <div class="modal-actions">
+                <a href="https://github.com/islammahfuz982-byte" target="_blank" class="btn btn-primary">View on GitHub</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="projModal2" class="modal" onclick="closeBgModal(event, 'projModal2')">
+        <div class="modal-card">
+            <span class="modal-close" onclick="closeModal('projModal2')">&times;</span>
+            <span class="project-type">Case Study · Data Engineering</span>
+            <h3>Automated Data Analysis &amp; Visualizer</h3>
+            <p>Developed during Python certification coursework to automate raw CSV dataset cleaning, anomaly detection, and statistical report generation.</p>
+            <ul>
+                <li>Automates null-value handling and column standardization</li>
+                <li>Reduces manual spreadsheet processing time significantly</li>
+                <li>Exports clean summary outputs for decision-making</li>
+            </ul>
+            <div class="modal-actions">
+                <a href="https://github.com/islammahfuz982-byte" target="_blank" class="btn btn-primary">View on GitHub</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="projModal3" class="modal" onclick="closeBgModal(event, 'projModal3')">
+        <div class="modal-card">
+            <span class="modal-close" onclick="closeModal('projModal3')">&times;</span>
+            <span class="project-type">Case Study · IoT &amp; Embedded Systems</span>
+            <h3>Forklift Collision Avoidance System</h3>
+            <p>An edge-processed industrial safety prototype built for Microprocessor Sessional coursework using Ultra-Wideband (UWB) and proximity sensors to prevent blind-spot accidents.</p>
+            <ul>
+                <li>Real-time obstacle distance calculation and threshold triggers</li>
+                <li>Circuit simulation and prototyping on Arduino Uno &amp; Tinkercad</li>
+                <li>Low-latency edge alert system without cloud dependency</li>
+            </ul>
+            <div class="modal-actions">
+                <a href="https://github.com/islammahfuz982-byte" target="_blank" class="btn btn-primary">View on GitHub</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="eduModal1" class="modal" onclick="closeBgModal(event, 'eduModal1')">
+        <div class="modal-card">
+            <span class="modal-close" onclick="closeModal('eduModal1')">&times;</span>
+            <span class="project-type">Undergraduate Studies</span>
+            <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+            <p><strong>Institution:</strong> Bangladesh Army International University of Science and Technology (BAIUST), Cumilla.</p>
+            <ul>
+                <li><strong>Current Status:</strong> 3rd Year, 2nd Semester (Session 2024–Present)</li>
+                <li><strong>Key Coursework:</strong> Data Structures &amp; Algorithms, Database Management Systems, Data Communication, Web Technologies, Microprocessors.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="eduModal2" class="modal" onclick="closeBgModal(event, 'eduModal2')">
+        <div class="modal-card">
+            <span class="modal-close" onclick="closeModal('eduModal2')">&times;</span>
+            <span class="project-type">Higher Secondary Education</span>
+            <h3>Higher Secondary Certificate (HSC)</h3>
+            <p><strong>Institution:</strong> Cumilla Government College</p>
+            <ul>
+                <li><strong>Group:</strong> Science | <strong>Passing Year:</strong> 2021</li>
+                <li><strong>Achievement:</strong> Achieved highest distinction with <strong>GPA 5.00</strong>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="eduModal3" class="modal" onclick="closeBgModal(event, 'eduModal3')">
+        <div class="modal-card">
+            <span class="modal-close" onclick="closeModal('eduModal3')">&times;</span>
+            <span class="project-type">Secondary Education</span>
+            <h3>Secondary School Certificate (SSC)</h3>
+            <p><strong>Institution:</strong> Cumilla High School</p>
+            <ul>
+                <li><strong>Group:</strong> Science | <strong>Passing Year:</strong> 2019</li>
+                <li><strong>Achievement:</strong> Achieved highest distinction with <strong>GPA 5.00</strong>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
