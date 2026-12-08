@@ -20,6 +20,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+function filterSkills(category, btnElement) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    btnElement.classList.add('active');
+
+    const cards = document.querySelectorAll('.skill-card');
+    cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+function toggleTimeline(element) {
+    element.classList.toggle('open');
+}
+
 function openModal(modalId) {
     document.getElementById(modalId).style.display = 'flex';
 }
@@ -37,13 +56,13 @@ function closeModalOnBg(event, modalId) {
 function copyEmail() {
     const email = document.getElementById('emailText').innerText;
     navigator.clipboard.writeText(email);
-    alert('Email copied: ' + email);
+    alert('Email copied to clipboard: ' + email);
 }
 
 function handleFormSubmit(event) {
     event.preventDefault();
     const name = document.getElementById('senderName').value;
     const status = document.getElementById('formStatus');
-    status.innerText = `Thank you, ${name}! Your message has been recorded.`;
+    status.innerText = `Thank you, ${name}! Your message has been sent.`;
     event.target.reset();
 }
