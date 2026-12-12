@@ -1,493 +1,1095 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kazi Mahfuz Islam | CSE Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Kazi Mahfuz Islam | Web Developer &amp; Database Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        darkbg: '#040711',
+                        primary: '#38bdf8',
+                        secondary: '#818cf8'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-darkbg dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-sky-500 selection:text-white overflow-x-hidden">
 
-    <header class="navbar">
-        <div class="logo" onclick="window.scrollTo(0,0)">&lt;Mahfuz /&gt;</div>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Activities</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact" class="btn-nav">Contact</a></li>
-            </ul>
-        </nav>
+    <!-- Top Scroll Progress Bar -->
+    <div id="scrollBar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-sky-400 via-indigo-500 to-emerald-400 z-50" style="width: 0%;"></div>
+
+    <!-- Interactive Background Grid & Mesh -->
+    <div class="fixed inset-0 z-0 pointer-events-none bg-grid-pattern opacity-40"></div>
+    <div id="cursorGlow" class="pointer-events-none fixed inset-0 z-0"></div>
+
+    <!-- Floating Glass Navbar -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-darkbg/80 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-5 py-3.5 flex justify-between items-center">
+            <a href="#hero" class="font-mono text-xl font-bold tracking-tight flex items-center gap-1 group">
+                <span class="text-sky-500 group-hover:-translate-x-0.5 transition">&lt;</span>Mahfuz<span class="text-sky-500 group-hover:translate-x-0.5 transition">/&gt;</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-900/80 p-1 rounded-full border border-slate-200 dark:border-slate-800">
+                <a href="#about" class="nav-pill">About</a>
+                <a href="#skills" class="nav-pill">Skills</a>
+                <a href="#projects" class="nav-pill">Projects</a>
+                <a href="#certificates" class="nav-pill">Certificates</a>
+                <a href="#experience" class="nav-pill">Beyond Class</a>
+                <a href="#education" class="nav-pill">Education</a>
+                <a href="#contact" class="nav-pill">Contact</a>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2">
+                <button onclick="openModal('terminalModal')" class="px-3 h-9 rounded-xl bg-slate-900 text-emerald-400 border border-slate-700 flex items-center gap-1.5 text-xs font-mono hover:border-emerald-400 transition shadow-sm" title="Open Interactive Terminal">
+                    <span>&gt;_</span> <span class="hidden sm:inline">Terminal</span>
+                </button>
+                <button onclick="openModal('searchModal')" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs text-slate-600 dark:text-slate-300 hover:border-sky-500 transition" title="Quick Search (Ctrl+K)">
+                    <i class="fas fa-search text-sky-500"></i>
+                </button>
+                <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:border-sky-500 transition" title="Switch Theme">
+                    <i id="themeIcon" class="fas fa-sun text-amber-400"></i>
+                </button>
+                <button onclick="openDrawer()" class="lg:hidden px-3 h-9 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold text-xs flex items-center gap-1.5 shadow-md">
+                    <i class="fas fa-bars"></i> Menu
+                </button>
+            </div>
+        </div>
     </header>
 
-    <main class="container">
-        <!-- Hero Section -->
-        <section id="hero" class="hero-section">
-            <div class="hero-content">
-                <div class="status-pill"><span class="dot"></span> Open to Internships &amp; Tech Collaborations</div>
-                <p class="tagline">Hello World, I'm</p>
-                <h1 class="name">Kazi Mahfuz Islam</h1>
-                <h2 class="subtext">Undergrad CSE Student · Aspiring Data Engineer &amp; UI/UX Designer</h2>
-                <p class="bio">
-                    Undergraduate student at Bangladesh Army International University of Science and Technology (BAIUST). 
-                    I enjoy solving algorithmic problems using <strong>C++</strong>, building scalable <strong>data pipelines</strong>, 
-                    and crafting modern, user-friendly digital interfaces.
+    <!-- Mobile Slide-Over Drawer -->
+    <div id="drawerBackdrop" onclick="closeDrawer()" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm hidden"></div>
+    <aside id="sideDrawer" class="fixed top-0 right-0 z-50 h-full w-72 bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 p-6 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between shadow-2xl">
+        <div>
+            <div class="flex justify-between items-center pb-5 border-b border-slate-200 dark:border-slate-800">
+                <span class="font-mono text-lg font-bold"><span class="text-sky-500">&lt;</span>Mahfuz<span class="text-sky-500">/&gt;</span></span>
+                <button onclick="closeDrawer()" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-400 hover:text-sky-500">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <nav class="mt-6 flex flex-col gap-1.5 text-sm font-medium">
+                <a href="#hero" onclick="closeDrawer()" class="drawer-link"><i class="fas fa-home w-5 text-sky-500"></i> Home</a>
+                <a href="#about" onclick="closeDrawer()" class="drawer-link"><i class="fas fa-user w-5 text-sky-500"></i> About &amp; SQL</a>
+                <a href="#skills" onclick="closeDrawer()" class="drawer-link"><i class="fas fa-code w-5 text-indigo-400"></i> Skills &amp; Stack</a>
+                <a href="#projects" onclick="closeDrawer()" class="drawer-link"><i class="fas fa-project-diagram w-5 text-emerald-400"></i> Projects &amp; ERD</a>
+                <a href="#certificates" onclick="closeDrawer()" class="drawer-link"><i class="fas fa-award w-5 text-amber-400"></i> Certificates</a>
+                <a href="#experience" onclick="closeDrawer()" class="drawer-link"><i class="fas fa-sparkles w-5 text-sky-500"></i> Beyond Classroom</a>
+                <a href="#education" onclick="closeDrawer()" class="drawer-link"><i class="fas fa-graduation-cap w-5 text-indigo-400"></i> Education</a>
+                <a href="#contact" onclick="closeDrawer()" class="drawer-link"><i class="fas fa-paper-plane w-5 text-emerald-400"></i> Contact</a>
+            </nav>
+        </div>
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex gap-2.5">
+                <a href="https://github.com/islammahfuz982-byte" target="_blank" class="social-pill"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/mahfuz-islam-01b422280" target="_blank" class="social-pill"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/islammahfuz982" target="_blank" class="social-pill"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/8801590009362" target="_blank" class="social-pill"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </aside>
+
+    <main class="relative z-10 max-w-6xl mx-auto px-5">
+        <!-- HERO SECTION -->
+        <section id="hero" class="py-16 md:py-24 grid md:grid-cols-12 gap-10 items-center border-b border-slate-200/80 dark:border-slate-800/80">
+            <div class="md:col-span-7 space-y-5 hero-anim">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/25 text-sky-500 font-mono text-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    Web Developer &amp; Database Architect · BAIUST CSE
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+                    Hi, I'm <span class="bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent">Kazi Mahfuz Islam</span>
+                </h1>
+
+                <div class="text-lg sm:text-xl font-semibold text-slate-700 dark:text-slate-300 h-8">
+                    I engineer <span id="typed" class="text-sky-500 font-mono"></span>
+                </div>
+
+                <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed max-w-2xl">
+                    A Computer Science &amp; Engineering undergraduate (3rd Year, 2nd Semester) passionate about crafting <strong>Full-Stack Web Applications</strong>, <strong>Normalized MySQL Databases</strong>, and <strong>Smart IoT Architectures</strong>—combining technical precision with mentorship, global student consultancy, and community service.
                 </p>
 
-                <div class="social-bar">
-                    <a href="https://github.com/islammahfuz982-byte" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/mahfuz-islam-01b422280" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://www.facebook.com/islammahfuz982" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://wa.me/8801590009362" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="mailto:mahfuz.baiust@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                <!-- Social Icons -->
+                <div class="flex flex-wrap gap-3 pt-1">
+                    <a href="https://github.com/islammahfuz982-byte" target="_blank" class="social-pill" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/mahfuz-islam-01b422280" target="_blank" class="social-pill" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.facebook.com/islammahfuz982" target="_blank" class="social-pill" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/8801590009362" target="_blank" class="social-pill" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:islammahfuz982@gmail.com" class="social-pill" title="Email"><i class="fas fa-envelope"></i></a>
                 </div>
 
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View Projects</a>
-                    <button onclick="openModal('cvModal')" class="btn btn-secondary"><i class="fas fa-id-card"></i> Quick Profile</button>
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap gap-3.5 pt-3">
+                    <a href="#projects" class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 hover:scale-105 transition flex items-center gap-2">
+                        <i class="fas fa-project-diagram"></i> Explore Architectures
+                    </a>
+                    <button onclick="openModal('summaryModal')" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 font-semibold text-sm hover:border-sky-500 transition flex items-center gap-2">
+                        <i class="fas fa-id-card text-sky-500"></i> Executive Bio
+                    </button>
+                    <button onclick="openModal('terminalModal')" class="px-5 py-3 rounded-xl bg-slate-900 text-emerald-400 border border-slate-700 font-mono text-xs hover:border-emerald-400 transition flex items-center gap-2">
+                        <span>&gt;_</span> Run CLI
+                    </button>
                 </div>
             </div>
-            <div class="hero-image-wrapper">
-                <img src="profile.jpg" alt="Kazi Mahfuz Islam" class="profile-img" onerror="this.src='https://via.placeholder.com/260x260/1e293b/38bdf8?text=Mahfuz'">
+
+            <!-- Clean Profile Photo -->
+            <div class="md:col-span-5 flex justify-center hero-anim">
+                <div class="relative w-72 h-72 sm:w-80 sm:h-80 group">
+                    <div class="absolute -inset-2 bg-gradient-to-tr from-sky-500 via-indigo-500 to-emerald-400 rounded-3xl opacity-30 blur-lg group-hover:opacity-50 transition duration-500"></div>
+                    <img src="profile.jpg" alt="Kazi Mahfuz Islam" class="relative w-full h-full object-cover rounded-3xl border-2 border-sky-500/60 shadow-2xl" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80'">
+                </div>
             </div>
         </section>
 
-        <!-- About Me Section -->
-        <section id="about" class="section">
-            <h2 class="section-title"><span class="number">01.</span> About Me</h2>
-            <div class="about-layout">
-                <div class="about-content">
-                    <p>
-                        I am currently in my <strong>3rd Year, 2nd Semester</strong> pursuing a B.Sc. in Computer Science &amp; Engineering at BAIUST. 
-                        My journey in technology involves competitive problem solving, core computer science fundamentals, and working on multi-disciplinary engineering projects.
+        <!-- 01. ABOUT & INTERACTIVE SQL SANDBOX -->
+        <section id="about" class="py-20 border-b border-slate-200/80 dark:border-slate-800/80 scroll-section">
+            <div class="mb-10">
+                <span class="font-mono text-xs text-sky-500 tracking-wider uppercase">01 // Engineering Identity</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Web Developer, Database Architect &amp; Mentor</h2>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-8">
+                <div class="md:col-span-7 spotlight-card p-8 rounded-2xl space-y-4">
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        I am <strong>Kazi Mahfuz Islam</strong>, a Computer Science &amp; Engineering undergraduate at <strong>Bangladesh Army International University of Science and Technology (BAIUST)</strong>. My technical passion centers on <strong>Full-Stack Web Development</strong> and <strong>Database Management Systems (MySQL)</strong>—designing intuitive, responsive user interfaces powered by normalized relational databases.
                     </p>
-                    <p>
-                        I have a strong inclination toward <strong>Data Engineering</strong> workflows—extracting, cleaning, and transforming structured data—paired with a creative mindset for <strong>UI/UX Design</strong> to build functional, visually appealing digital experiences.
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        I enjoy building complete, real-world systems: from EdTech platforms like <strong>EasyPrep</strong>, service marketplaces like <strong>FixPlusBD</strong>, and centralized university portals like <strong>Campus Notice &amp; Circular Portal</strong>, to smart retail security (<strong>ShopSense &amp; ShopGuard</strong>) and edge-processed IoT safety prototypes.
                     </p>
-                </div>
-                <div class="highlight-grid">
-                    <div class="highlight-box" onclick="document.getElementById('education').scrollIntoView()">
-                        <span class="hl-num">3.2</span>
-                        <span class="hl-label">Year &amp; Semester</span>
-                    </div>
-                    <div class="highlight-box" onclick="document.getElementById('education').scrollIntoView()">
-                        <span class="hl-num">5.00</span>
-                        <span class="hl-label">SSC &amp; HSC GPA</span>
-                    </div>
-                    <div class="highlight-box" onclick="document.getElementById('projects').scrollIntoView()">
-                        <span class="hl-num">10+</span>
-                        <span class="hl-label">Academic Projects</span>
-                    </div>
-                    <div class="highlight-box" onclick="document.getElementById('experience').scrollIntoView()">
-                        <span class="hl-num">Exec</span>
-                        <span class="hl-label">Computer Club</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Outside the lab, I dedicate my free time to learning emerging technologies, tutoring <strong>school-level juniors</strong> in Mathematics, Science, and ICT, coordinating with student visa consultancy agencies, and serving people through voluntary blood donation networks.
+                    </p>
 
-        <!-- Skills Section -->
-        <section id="skills" class="section">
-            <h2 class="section-title"><span class="number">02.</span> Technical Skills <span class="hint-text">(Click any card for details)</span></h2>
-            <div class="skills-grid">
-                <div class="skill-card interactive-card" onclick="openModal('skillModal1')">
-                    <div class="card-top-row">
-                        <h3>Core Languages</h3>
-                        <i class="fas fa-expand-alt card-icon"></i>
-                    </div>
-                    <div class="badge-container">
-                        <span class="badge highlight">C++ (Preferred)</span>
-                        <span class="badge">C</span>
-                        <span class="badge">Python</span>
-                        <span class="badge">SQL</span>
-                    </div>
-                </div>
-                <div class="skill-card interactive-card" onclick="openModal('skillModal2')">
-                    <div class="card-top-row">
-                        <h3>Data &amp; Systems</h3>
-                        <i class="fas fa-expand-alt card-icon"></i>
-                    </div>
-                    <div class="badge-container">
-                        <span class="badge">Data Engineering</span>
-                        <span class="badge">DSA</span>
-                        <span class="badge">MySQL</span>
-                        <span class="badge">Cisco Packet Tracer</span>
-                        <span class="badge">Git / GitHub</span>
-                    </div>
-                </div>
-                <div class="skill-card interactive-card" onclick="openModal('skillModal3')">
-                    <div class="card-top-row">
-                        <h3>Web &amp; UI/UX</h3>
-                        <i class="fas fa-expand-alt card-icon"></i>
-                    </div>
-                    <div class="badge-container">
-                        <span class="badge">HTML5</span>
-                        <span class="badge">CSS3</span>
-                        <span class="badge">JavaScript</span>
-                        <span class="badge">Figma</span>
-                        <span class="badge">Wireframing</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="section">
-            <h2 class="section-title"><span class="number">03.</span> Featured Projects <span class="hint-text">(Click any project for case study)</span></h2>
-            <div class="project-list">
-                
-                <article class="project-card interactive-card" onclick="openModal('projModal1')">
-                    <div>
-                        <div class="project-header">
-                            <div class="card-top-row">
-                                <span class="project-type">Academic Project</span>
-                                <i class="fas fa-arrow-up-right-from-square card-icon"></i>
+                    <!-- Interactive Live MySQL Query Playground -->
+                    <div class="mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-slate-300">
+                        <div class="flex flex-wrap justify-between items-center gap-2 pb-2.5 mb-2.5 border-b border-slate-800">
+                            <span class="text-sky-400"><i class="fas fa-database mr-1.5"></i> mahfuz_db.sql (Interactive Sandbox)</span>
+                            <div class="flex gap-2">
+                                <button onclick="runQuery('skills')" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-400 hover:bg-sky-500 hover:text-white transition">SELECT stack</button>
+                                <button onclick="runQuery('vision')" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500 hover:text-white transition">SELECT vision</button>
                             </div>
-                            <h3>Student Record Management System</h3>
                         </div>
-                        <p class="project-desc">
-                            A console-based data management application developed in C++ applying object-oriented design and file-handling mechanisms for secure CRUD operations.
-                        </p>
+                        <code id="sqlCodeLine" class="block text-indigo-300">SELECT core_focus, favorite_db FROM developer_profile WHERE name = 'Kazi Mahfuz Islam';</code>
+                        <div id="sqlOutput" class="mt-2.5 pt-2.5 border-t border-slate-800/80 text-emerald-400">
+                            &rarr; [ Full-Stack Web Engineering ] | [ MySQL 3NF Relational Design &amp; Query Optimization ]
+                        </div>
                     </div>
-                    <div class="project-tags">
-                        <span>C++</span>
-                        <span>File I/O</span>
-                        <span>OOP</span>
+                </div>
+
+                <!-- Right Column: Metrics + 5 Languages -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div onclick="document.getElementById('projects').scrollIntoView()" class="spotlight-card p-5 rounded-2xl text-center cursor-pointer">
+                            <span class="text-3xl font-extrabold text-sky-500 font-mono">07+</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 block mt-1">Web, DBMS &amp; IoT Systems</span>
+                        </div>
+                        <div onclick="document.getElementById('certificates').scrollIntoView()" class="spotlight-card p-5 rounded-2xl text-center cursor-pointer">
+                            <span class="text-3xl font-extrabold text-indigo-400 font-mono">03</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 block mt-1">Verified Tech Credentials</span>
+                        </div>
+                        <div onclick="document.getElementById('experience').scrollIntoView()" class="spotlight-card p-5 rounded-2xl text-center cursor-pointer">
+                            <span class="text-3xl font-extrabold text-emerald-400 font-mono">5 Langs</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 block mt-1">Multilingual Fluency</span>
+                        </div>
+                        <div onclick="document.getElementById('education').scrollIntoView()" class="spotlight-card p-5 rounded-2xl text-center cursor-pointer">
+                            <span class="text-3xl font-extrabold text-sky-500 font-mono">5.00</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 block mt-1">SSC &amp; HSC Science GPA</span>
+                        </div>
+                    </div>
+
+                    <!-- Multilingual Proficiency Card -->
+                    <div class="spotlight-card p-6 rounded-2xl">
+                        <h3 class="text-sm font-bold mb-2 flex items-center gap-2">
+                            <i class="fas fa-language text-sky-500 text-lg"></i> Multilingual Communication Matrix
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-3.5">Fluent cross-cultural communication for global teamwork &amp; student consultancy:</p>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono">
+                            <span class="px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30">Bangla · Native</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">English · Fluent</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Hindi · Fluent</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">Urdu · Conversational</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">German · Elementary</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. TECHNICAL SKILLS -->
+        <section id="skills" class="py-20 border-b border-slate-200/80 dark:border-slate-800/80 scroll-section">
+            <div class="flex flex-wrap justify-between items-end gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs text-sky-500 tracking-wider uppercase">02 // Technical Stack</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Web, Database &amp; Engineering Capabilities</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterSkills('all', this)" class="skill-tab active">All Stack</button>
+                    <button onclick="filterSkills('db', this)" class="skill-tab">Database &amp; Core</button>
+                    <button onclick="filterSkills('web', this)" class="skill-tab">Web &amp; UI/UX</button>
+                    <button onclick="filterSkills('iot', this)" class="skill-tab">IoT &amp; Leadership</button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div onclick="openModal('skillModal1')" data-scat="db" class="skill-card spotlight-card p-6 rounded-2xl cursor-pointer">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-lg">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <span class="text-xs font-mono text-sky-500">Inspect &rarr;</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-4">Database &amp; Core Languages</h3>
+                    <div class="space-y-3 text-xs font-semibold">
+                        <div>
+                            <div class="flex justify-between mb-1"><span>MySQL &amp; Relational DBMS</span><span>94%</span></div>
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-full bg-sky-500 rounded-full" style="width:94%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>C &amp; C++ (OOP / Algorithms)</span><span>88%</span></div>
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-full bg-indigo-500 rounded-full" style="width:88%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>Python &amp; Data Automation</span><span>85%</span></div>
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-full bg-emerald-500 rounded-full" style="width:85%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div onclick="openModal('skillModal2')" data-scat="web" class="skill-card spotlight-card p-6 rounded-2xl cursor-pointer">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <span class="text-xs font-mono text-sky-500">Inspect &rarr;</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-4">Web Development &amp; UI/UX</h3>
+                    <div class="space-y-3 text-xs font-semibold">
+                        <div>
+                            <div class="flex justify-between mb-1"><span>HTML5, CSS3 &amp; Tailwind</span><span>93%</span></div>
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-full bg-sky-500 rounded-full" style="width:93%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>JavaScript (ES6 &amp; DOM)</span><span>86%</span></div>
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-full bg-indigo-500 rounded-full" style="width:86%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>Figma Wireframing &amp; Git</span><span>88%</span></div>
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-full bg-emerald-500 rounded-full" style="width:88%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div onclick="openModal('skillModal3')" data-scat="iot" class="skill-card spotlight-card p-6 rounded-2xl cursor-pointer">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <span class="text-xs font-mono text-sky-500">Inspect &rarr;</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-4">IoT Systems &amp; Leadership</h3>
+                    <div class="space-y-3 text-xs font-semibold">
+                        <div>
+                            <div class="flex justify-between mb-1"><span>Arduino &amp; UWB Sensor IoT</span><span>85%</span></div>
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-full bg-sky-500 rounded-full" style="width:85%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>Cisco Packet Tracer &amp; Data</span><span>82%</span></div>
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-full bg-indigo-500 rounded-full" style="width:82%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>Mentoring, Counseling &amp; Team Lead</span><span>95%</span></div>
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-full bg-emerald-500 rounded-full" style="width:95%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. PROJECTS & SYSTEM ARCHITECTURE / ERD -->
+        <section id="projects" class="py-20 border-b border-slate-200/80 dark:border-slate-800/80 scroll-section">
+            <div class="flex flex-wrap justify-between items-end gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs text-sky-500 tracking-wider uppercase">03 // Engineering Showcase</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Projects, ERD &amp; System Architectures</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterProjects('all', this)" class="filter-tab active">All (7)</button>
+                    <button onclick="filterProjects('web', this)" class="filter-tab">Web &amp; Portals</button>
+                    <button onclick="filterProjects('dbms', this)" class="filter-tab">DBMS &amp; Core</button>
+                    <button onclick="filterProjects('iot', this)" class="filter-tab">IoT &amp; Retail Systems</button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 1. ShopSense & ShopGuard -->
+                <article onclick="openModal('mShopSense')" data-cat="iot" class="proj-item spotlight-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=85" alt="ShopSense & ShopGuard Smart Retail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-slate-950/85 text-sky-400 font-mono text-xs backdrop-blur-md">IDP Flagship</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold mb-2">ShopSense &amp; ShopGuard</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Dual-module smart retail intelligence &amp; anti-theft security architecture combining store analytics with real-time anomaly alerts.</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs">
+                            <span class="font-mono text-sky-500">Retail AI · Security</span>
+                            <span class="font-semibold text-sky-500">Architecture &rarr;</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card interactive-card" onclick="openModal('projModal2')">
-                    <div>
-                        <div class="project-header">
-                            <div class="card-top-row">
-                                <span class="project-type">Data &amp; Python Project</span>
-                                <i class="fas fa-arrow-up-right-from-square card-icon"></i>
-                            </div>
-                            <h3>Automated Data Analysis &amp; Visualizer</h3>
-                        </div>
-                        <p class="project-desc">
-                            Built as part of coursework and professional certifications; processes datasets using Python scripts to generate statistical summaries and automated reporting.
-                        </p>
+                <!-- 2. Forklift Collision Avoidance -->
+                <article onclick="openModal('mForklift')" data-cat="iot" class="proj-item spotlight-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=800&q=85" alt="Forklift Collision Avoidance" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-slate-950/85 text-sky-400 font-mono text-xs backdrop-blur-md">Microprocessor &amp; IoT</span>
                     </div>
-                    <div class="project-tags">
-                        <span>Python</span>
-                        <span>CSV/Data Parsing</span>
-                        <span>Automation</span>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold mb-2">Forklift Collision Avoidance</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Edge-processed Ultra-Wideband (UWB) &amp; proximity sensor safety prototype engineered to prevent industrial warehouse blind-spot accidents.</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs">
+                            <span class="font-mono text-sky-500">UWB · Arduino · Edge</span>
+                            <span class="font-semibold text-sky-500">Architecture &rarr;</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card interactive-card" onclick="openModal('projModal3')">
-                    <div>
-                        <div class="project-header">
-                            <div class="card-top-row">
-                                <span class="project-type">IoT &amp; Microprocessor</span>
-                                <i class="fas fa-arrow-up-right-from-square card-icon"></i>
-                            </div>
-                            <h3>Forklift Collision Avoidance System</h3>
-                        </div>
-                        <p class="project-desc">
-                            Edge-processed proximity detection system using Ultra-Wideband (UWB) and ultrasonic sensing to prevent blind-spot industrial collisions.
-                        </p>
+                <!-- 3. Student Management System DBMS -->
+                <article onclick="openModal('mDbms')" data-cat="dbms" class="proj-item spotlight-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=85" alt="Student Management DBMS" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-slate-950/85 text-emerald-400 font-mono text-xs backdrop-blur-md">DBMS &amp; MySQL</span>
                     </div>
-                    <div class="project-tags">
-                        <span>Embedded C</span>
-                        <span>Arduino</span>
-                        <span>IoT</span>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold mb-2">Student Management System (DBMS)</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Normalized 3NF relational database built with MySQL featuring ER schema, multi-table JOINs, GPA calculation, and attendance logs.</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs">
+                            <span class="font-mono text-emerald-400">MySQL · ER Diagram</span>
+                            <span class="font-semibold text-sky-500">View ERD &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. EasyPrep Course Platform -->
+                <article onclick="openModal('mEasyPrep')" data-cat="web" class="proj-item spotlight-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=85" alt="EasyPrep Learning Platform" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-slate-950/85 text-indigo-400 font-mono text-xs backdrop-blur-md">Software Engineering</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold mb-2">EasyPrep Course Platform</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Dual-tier EdTech &amp; course-selling web platform offering free access to foundational courses alongside structured premium career tracks.</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs">
+                            <span class="font-mono text-indigo-400">EdTech · Freemium Web</span>
+                            <span class="font-semibold text-sky-500">Architecture &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Campus Notice & Circular Portal -->
+                <article onclick="openModal('mNoticePortal')" data-cat="web" class="proj-item spotlight-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=85" alt="Campus Notice and Circular Portal" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-slate-950/85 text-sky-400 font-mono text-xs backdrop-blur-md">University Portal</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold mb-2">Campus Notice &amp; Circular Portal</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Centralized digital noticeboard and official circular management web portal enabling instant department-wise updates and PDF archives.</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs">
+                            <span class="font-mono text-sky-500">Web Portal · MySQL</span>
+                            <span class="font-semibold text-sky-500">Architecture &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. FixPlusBD Service Hub -->
+                <article onclick="openModal('mFixPlus')" data-cat="web" class="proj-item spotlight-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=85" alt="FixPlusBD Service Hub" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-slate-950/85 text-indigo-400 font-mono text-xs backdrop-blur-md">Web Technologies</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold mb-2">FixPlusBD Service Hub</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">On-demand home and technical maintenance booking web platform designed for seamless service discovery and scheduling.</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs">
+                            <span class="font-mono text-indigo-400">HTML5 · CSS3 · JS</span>
+                            <span class="font-semibold text-sky-500">Architecture &rarr;</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. Multi-Function Scientific Calculator -->
+                <article onclick="openModal('mCalc')" data-cat="dbms" class="proj-item spotlight-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-slate-900">
+                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=85" alt="Multi-Function Scientific Calculator" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-slate-950/85 text-emerald-400 font-mono text-xs backdrop-blur-md">1st Year · Core C/C++</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold mb-2">Multi-Function Scientific Calculator</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Engineered during my 1st Year, 1st Semester—supporting arithmetic, trigonometric, logarithmic, and power operations with validation.</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs">
+                            <span class="font-mono text-emerald-400">C/C++ · Math Logic</span>
+                            <span class="font-semibold text-sky-500">Architecture &rarr;</span>
+                        </div>
                     </div>
                 </article>
 
             </div>
         </section>
 
-        <!-- Leadership & Activities Section -->
-        <section id="experience" class="section">
-            <h2 class="section-title"><span class="number">04.</span> Leadership &amp; Competitions <span class="hint-text">(Click to expand details)</span></h2>
-            <div class="timeline">
-                
-                <div class="timeline-item interactive-timeline" onclick="toggleTimeline(this)">
-                    <div class="timeline-date">Active Term · Click to expand</div>
-                    <div class="timeline-content">
-                        <h3>Executive Member · BAIUST Computer Club <i class="fas fa-chevron-down arrow-icon"></i></h3>
-                        <p>
-                            Actively contributed to organizing regional events, tech seminars, and competitive programming bootcamps. Coordinated logistic operations and event flow across university technical workshops.
-                        </p>
-                        <div class="timeline-extra">
-                            <ul>
-                                <li>Managed event scheduling and coordination for departmental tech fests.</li>
-                                <li>Assisted junior students in C/C++ programming and Git workflows.</li>
-                                <li>Collaborated with faculty and student teams to run campus IT workshops.</li>
-                            </ul>
+        <!-- 04. VERIFIED CERTIFICATES -->
+        <section id="certificates" class="py-20 border-b border-slate-200/80 dark:border-slate-800/80 scroll-section">
+            <div class="mb-10">
+                <span class="font-mono text-xs text-sky-500 tracking-wider uppercase">04 // Verified Credentials</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Certificates &amp; Achievements <span class="text-xs font-mono font-normal text-slate-400">(Click to zoom)</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div onclick="openCert('cert-python.jpg', 'Basic Computer with Python Workshop 2024', 'Organized by BAIUST Computer Club · Signed by Head of Dept. of CSE & Chief Advisor')" class="spotlight-card rounded-2xl overflow-hidden cursor-pointer group">
+                    <div class="relative h-52 bg-slate-900 overflow-hidden">
+                        <img src="cert-python.jpg" alt="Python Workshop Certificate" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80'">
+                        <div class="absolute inset-0 bg-slate-950/65 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-semibold text-sm gap-2">
+                            <i class="fas fa-search-plus"></i> Inspect Certificate
                         </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="font-mono text-xs text-sky-500">BAIUST Computer Club · 2024</span>
+                        <h3 class="font-bold text-base mt-1">Basic Computer with Python Workshop</h3>
                     </div>
                 </div>
 
-                <div class="timeline-item interactive-timeline" onclick="toggleTimeline(this)">
-                    <div class="timeline-date">Competitions · Click to expand</div>
-                    <div class="timeline-content">
-                        <h3>CSE Fest &amp; Hackathon Participant <i class="fas fa-chevron-down arrow-icon"></i></h3>
-                        <p>
-                            Participated in inter-university and departmental hackathons, ideating solutions under time-constrained sprint environments and showcasing teamwork.
-                        </p>
-                        <div class="timeline-extra">
-                            <ul>
-                                <li>Solved algorithmic problems under strict time constraints using C++.</li>
-                                <li>Designed functional UI/UX prototypes and pitched technical solutions during CSE Fest.</li>
-                            </ul>
+                <div onclick="openCert('cert-prompt.jpg', 'Prompt Engineering — BAIUST CSE Fall Fest 2025', 'Team &quot;Team initia&quot; (Junior Category) · Held 3–5 November 2025')" class="spotlight-card rounded-2xl overflow-hidden cursor-pointer group">
+                    <div class="relative h-52 bg-slate-900 overflow-hidden">
+                        <img src="cert-prompt.jpg" alt="Prompt Engineering Certificate" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80'">
+                        <div class="absolute inset-0 bg-slate-950/65 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-semibold text-sm gap-2">
+                            <i class="fas fa-search-plus"></i> Inspect Certificate
                         </div>
+                    </div>
+                    <div class="p-5">
+                        <span class="font-mono text-xs text-sky-500">BAIUST CSE Fall Fest · Nov 2025</span>
+                        <h3 class="font-bold text-base mt-1">Prompt Engineering (Team initia)</h3>
                     </div>
                 </div>
 
-                <div class="timeline-item interactive-timeline" onclick="toggleTimeline(this)">
-                    <div class="timeline-date">Certified · Click to expand</div>
-                    <div class="timeline-content">
-                        <h3>Python &amp; Specialized Course Certifications <i class="fas fa-chevron-down arrow-icon"></i></h3>
-                        <p>
-                            Successfully completed accredited foundational courses in Python programming, algorithmic data processing, and modern computational concepts.
-                        </p>
-                        <div class="timeline-extra">
-                            <ul>
-                                <li>Completed structured modules in Python data parsing, automation, and visualization.</li>
-                                <li>Applied UI/UX wireframing standards in Figma for web engineering projects.</li>
-                            </ul>
+                <div onclick="openCert('cert-hackathon.jpg', 'Hackathon — BAIUST CSE Fall Fest 2025', 'Team &quot;NoName&quot; (Junior Category) · Held 3–5 November 2025')" class="spotlight-card rounded-2xl overflow-hidden cursor-pointer group">
+                    <div class="relative h-52 bg-slate-900 overflow-hidden">
+                        <img src="cert-hackathon.jpg" alt="Hackathon Certificate" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80'">
+                        <div class="absolute inset-0 bg-slate-950/65 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white font-semibold text-sm gap-2">
+                            <i class="fas fa-search-plus"></i> Inspect Certificate
                         </div>
                     </div>
+                    <div class="p-5">
+                        <span class="font-mono text-xs text-sky-500">BAIUST CSE Fall Fest · Nov 2025</span>
+                        <h3 class="font-bold text-base mt-1">CSE Fall Fest Hackathon (Team NoName)</h3>
+                    </div>
                 </div>
-
             </div>
         </section>
 
-        <!-- Education Section -->
-        <section id="education" class="section">
-            <h2 class="section-title"><span class="number">05.</span> Education <span class="hint-text">(Click card for details)</span></h2>
-            <div class="education-grid">
-                
-                <div class="edu-card current interactive-card" onclick="openModal('eduModal1')">
-                    <div class="card-top-row">
-                        <span class="edu-year">2024 – Present (Ongoing)</span>
-                        <i class="fas fa-info-circle card-icon"></i>
-                    </div>
-                    <h3>B.Sc. in Computer Science &amp; Engineering</h3>
-                    <p class="institution">Bangladesh Army International University of Science and Technology (BAIUST)</p>
-                    <p class="edu-status">Currently in 3rd Year, 2nd Semester</p>
+        <!-- 05. BEYOND THE CLASSROOM — PREMIUM INTERACTIVE IMPACT HUB -->
+        <section id="experience" class="py-20 border-b border-slate-200/80 dark:border-slate-800/80 scroll-section">
+            <div class="flex flex-wrap justify-between items-end gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs text-sky-500 tracking-wider uppercase">05 // Beyond The Classroom</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Industry, Mentorship &amp; Social Impact</h2>
                 </div>
-
-                <div class="edu-card interactive-card" onclick="openModal('eduModal2')">
-                    <div class="card-top-row">
-                        <span class="edu-year">Passing Year: 2021</span>
-                        <i class="fas fa-info-circle card-icon"></i>
-                    </div>
-                    <h3>Higher Secondary Certificate (HSC)</h3>
-                    <p class="institution">Cumilla Government College</p>
-                    <p class="edu-result">Result: <strong>GPA 5.00</strong> (Science)</p>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterImpact('all', this)" class="impact-tab active">All Pillars (4)</button>
+                    <button onclick="filterImpact('consultancy', this)" class="impact-tab">Consultancy</button>
+                    <button onclick="filterImpact('mentoring', this)" class="impact-tab">Mentoring</button>
+                    <button onclick="filterImpact('leadership', this)" class="impact-tab">Tech Leadership</button>
+                    <button onclick="filterImpact('service', this)" class="impact-tab">Social Service</button>
                 </div>
-
-                <div class="edu-card interactive-card" onclick="openModal('eduModal3')">
-                    <div class="card-top-row">
-                        <span class="edu-year">Passing Year: 2019</span>
-                        <i class="fas fa-info-circle card-icon"></i>
-                    </div>
-                    <h3>Secondary School Certificate (SSC)</h3>
-                    <p class="institution">Cumilla High School</p>
-                    <p class="edu-result">Result: <strong>GPA 5.00</strong> (Science)</p>
-                </div>
-
             </div>
-        </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="section contact-section">
-            <h2 class="section-title"><span class="number">06.</span> Get In Touch</h2>
-            <div class="contact-grid">
-                <div class="contact-box">
-                    <p class="contact-desc">
-                        Feel free to reach out for collaborations, academic inquiries, Data Engineering or UI/UX projects. My inbox and socials are always open.
+            <!-- Impact Cards Grid -->
+            <div class="grid md:grid-cols-2 gap-6">
+                
+                <!-- Card 1: Student Visa Consultancy -->
+                <div onclick="openModal('expConsultancy')" data-imp="consultancy" class="impact-card spotlight-card p-7 rounded-2xl cursor-pointer group relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-500/30 text-sky-400 flex items-center justify-center text-xl">
+                            <i class="fas fa-passport"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 font-mono text-xs border border-sky-500/20">Global Agency Experience</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 group-hover:text-sky-400 transition">Student Visa Consultancy &amp; Agency Collaboration</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                        Partnered with multiple education and student visa consultancy agencies to guide international applicants through university admissions, SOP structuring, and visa documentation workflows.
                     </p>
-                    <div class="contact-info">
-                        <p><i class="fas fa-envelope"></i> <span id="emailText">mahfuz.baiust@gmail.com</span> <button onclick="copyEmail()" class="copy-btn">Copy</button></p>
-                        <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/8801590009362" target="_blank" class="social-text-link">+880 1590-009362 (WhatsApp)</a></p>
-                        <p><i class="fas fa-map-marker-alt"></i> BAIUST, Cumilla Cantonment, Cumilla</p>
-                    </div>
-                    <div class="social-bar">
-                        <a href="https://github.com/islammahfuz982-byte" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/mahfuz-islam-01b422280" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://www.facebook.com/islammahfuz982" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://wa.me/8801590009362" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs">
+                        <div class="flex gap-2 font-mono text-slate-400">
+                            <span>#Counseling</span>
+                            <span>#Documentation</span>
+                        </div>
+                        <span class="text-sky-400 font-semibold">Read Impact Story &rarr;</span>
                     </div>
                 </div>
 
-                <form class="contact-form-box" onsubmit="submitContactForm(event)">
-                    <h3>Send a Direct Message</h3>
-                    <input type="text" id="userName" placeholder="Your Name" required>
-                    <input type="email" id="userEmail" placeholder="Your Email" required>
-                    <textarea id="userMessage" rows="4" placeholder="Write your message here..." required></textarea>
-                    <button type="submit" class="btn btn-primary">Send Message</button>
-                    <p id="formFeedback" class="feedback-msg"></p>
+                <!-- Card 2: School-Level Junior Mentoring -->
+                <div onclick="openModal('expMentoring')" data-imp="mentoring" class="impact-card spotlight-card p-7 rounded-2xl cursor-pointer group relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 font-mono text-xs border border-amber-500/20">Academic Mentorship</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 group-hover:text-amber-400 transition">School-Level Junior Tutoring &amp; STEM Mentorship</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                        Dedicated extra hours outside university coursework to mentoring school-level juniors in Mathematics, General Science, and ICT—building analytical thinking and exam confidence.
+                    </p>
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs">
+                        <div class="flex gap-2 font-mono text-slate-400">
+                            <span>#STEMTutoring</span>
+                            <span>#YouthMentorship</span>
+                        </div>
+                        <span class="text-amber-400 font-semibold">Read Impact Story &rarr;</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Group Project Lead & Club Executive -->
+                <div onclick="openModal('expLeadership')" data-imp="leadership" class="impact-card spotlight-card p-7 rounded-2xl cursor-pointer group relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-xl">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 font-mono text-xs border border-indigo-500/20">BAIUST Computer Club</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 group-hover:text-indigo-400 transition">Group Project Lead &amp; Club Executive Member</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                        Directed multi-member engineering project teams across IDP, Software Engineering, and IoT courses while organizing campus tech fests, workshops, and coding bootcamps.
+                    </p>
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs">
+                        <div class="flex gap-2 font-mono text-slate-400">
+                            <span>#TeamLead</span>
+                            <span>#TechEvents</span>
+                        </div>
+                        <span class="text-indigo-400 font-semibold">Read Impact Story &rarr;</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Blood Donation & Humanitarian Volunteering -->
+                <div onclick="openModal('expService')" data-imp="service" class="impact-card spotlight-card p-7 rounded-2xl cursor-pointer group relative overflow-hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500/20 to-red-500/20 border border-rose-500/30 text-rose-400 flex items-center justify-center text-xl">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 font-mono text-xs border border-rose-500/20">Humanitarian Service</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 group-hover:text-rose-400 transition">Blood Donation Coordinator &amp; Community Volunteer</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                        Committed to serving people and society through active blood donation networks—connecting emergency patients with donors and volunteering across social welfare events.
+                    </p>
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-xs">
+                        <div class="flex gap-2 font-mono text-slate-400">
+                            <span>#BloodDonation</span>
+                            <span>#ServingPeople</span>
+                        </div>
+                        <span class="text-rose-400 font-semibold">Read Impact Story &rarr;</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 06. EDUCATION -->
+        <section id="education" class="py-20 border-b border-slate-200/80 dark:border-slate-800/80 scroll-section">
+            <div class="mb-10">
+                <span class="font-mono text-xs text-sky-500 tracking-wider uppercase">06 // Academic Foundation</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Education</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="spotlight-card p-6 rounded-2xl border-sky-500/50">
+                    <span class="font-mono text-xs text-sky-500">2024 – Present (Ongoing)</span>
+                    <h3 class="text-lg font-bold mt-2">B.Sc. in Computer Science &amp; Engineering</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Bangladesh Army International University of Science and Technology (BAIUST)</p>
+                    <p class="text-sm font-semibold mt-3 text-sky-500">3rd Year, 2nd Semester</p>
+                </div>
+
+                <div class="spotlight-card p-6 rounded-2xl">
+                    <span class="font-mono text-xs text-sky-500">Passing Year: 2021</span>
+                    <h3 class="text-lg font-bold mt-2">Higher Secondary Certificate (HSC)</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Cumilla Government College</p>
+                    <p class="text-sm font-semibold mt-3">Science Group · <span class="text-emerald-400">GPA 5.00</span></p>
+                </div>
+
+                <div class="spotlight-card p-6 rounded-2xl">
+                    <span class="font-mono text-xs text-sky-500">Passing Year: 2019</span>
+                    <h3 class="text-lg font-bold mt-2">Secondary School Certificate (SSC)</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Cumilla High School</p>
+                    <p class="text-sm font-semibold mt-3">Science Group · <span class="text-emerald-400">GPA 5.00</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07. CONTACT -->
+        <section id="contact" class="py-20 scroll-section">
+            <div class="mb-10">
+                <span class="font-mono text-xs text-sky-500 tracking-wider uppercase">07 // Connect</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Let's Build Something Impactful</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="spotlight-card p-8 rounded-2xl space-y-5">
+                    <h3 class="text-xl font-bold">Direct Contact Channels</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400">
+                        Open to web development projects, MySQL database design, student consultancy, or community volunteering collaborations.
+                    </p>
+                    <div class="space-y-3.5 text-sm">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-sky-500"></i>
+                            <span id="emailText">islammahfuz982@gmail.com</span>
+                            <button onclick="copyEmail()" class="px-2.5 py-0.5 rounded bg-sky-500/10 text-sky-500 font-mono text-xs border border-sky-500/30 hover:bg-sky-500 hover:text-white transition">Copy</button>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fab fa-whatsapp text-emerald-400"></i>
+                            <a href="https://wa.me/8801590009362" target="_blank" class="hover:text-sky-500 underline decoration-dashed">+880 1590-009362 (Chat on WhatsApp)</a>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-map-marker-alt text-indigo-400"></i>
+                            <span>Cumilla, Bangladesh</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 pt-2">
+                        <a href="https://github.com/islammahfuz982-byte" target="_blank" class="social-pill"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/mahfuz-islam-01b422280" target="_blank" class="social-pill"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.facebook.com/islammahfuz982" target="_blank" class="social-pill"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/8801590009362" target="_blank" class="social-pill"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <form onsubmit="handleContact(event)" class="spotlight-card p-8 rounded-2xl space-y-4">
+                    <h3 class="text-xl font-bold">Send a Direct Message</h3>
+                    <input type="text" id="senderName" placeholder="Your Full Name" required class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-sky-500">
+                    <input type="email" id="senderEmail" placeholder="Your Email Address" required class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-sky-500">
+                    <textarea id="senderMsg" rows="4" placeholder="Write your message..." required class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-sky-500"></textarea>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold text-sm shadow-lg shadow-sky-500/20 hover:opacity-95 transition">
+                        Send Message <i class="fas fa-paper-plane ml-1"></i>
+                    </button>
+                    <p id="formFeedback" class="text-xs font-mono text-emerald-400"></p>
                 </form>
             </div>
         </section>
     </main>
 
-    <footer>
-        <p>Designed &amp; Developed by <strong>Kazi Mahfuz Islam</strong> · &copy; 2026</p>
+    <!-- Back To Top Button -->
+    <button id="backToTop" onclick="scrollToTop()" class="hidden fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-lg items-center justify-center hover:scale-110 transition" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl bg-slate-900 text-white border border-sky-500 text-xs font-mono shadow-2xl"></div>
+
+    <footer class="py-8 text-center text-xs text-slate-500 border-t border-slate-200 dark:border-slate-800/70">
+        Designed &amp; Engineered by <strong>Kazi Mahfuz Islam</strong> · BAIUST CSE &copy; 2026
     </footer>
 
-    <!-- Interactive Modals -->
-    <div id="cvModal" class="modal" onclick="closeBgModal(event, 'cvModal')">
-        <div class="modal-card">
-            <span class="modal-close" onclick="closeModal('cvModal')">&times;</span>
-            <span class="project-type">Executive Profile</span>
-            <h3>Kazi Mahfuz Islam</h3>
-            <p><strong>Degree:</strong> B.Sc. in Computer Science &amp; Engineering (3rd Year, 2nd Semester) at BAIUST.</p>
-            <p><strong>Focus Areas:</strong> Algorithmic Programming (C++), Data Engineering Pipelines (Python/SQL), Network Simulation, and UI/UX Prototyping.</p>
-            <ul>
-                <li><strong>Leadership:</strong> Executive Member, BAIUST Computer Club</li>
-                <li><strong>Academic Record:</strong> GPA 5.00 in both SSC (2019) &amp; HSC (2021)</li>
-                <li><strong>Direct WhatsApp:</strong> +880 1590-009362</li>
-            </ul>
-            <div class="modal-actions">
-                <a href="https://www.linkedin.com/in/mahfuz-islam-01b422280" target="_blank" class="btn btn-primary">LinkedIn Profile</a>
-                <a href="https://github.com/islammahfuz982-byte" target="_blank" class="btn btn-secondary">GitHub Profile</a>
+    <!-- INTERACTIVE DEVELOPER TERMINAL MODAL -->
+    <div id="terminalModal" class="custom-modal" onclick="closeBg(event, 'terminalModal')">
+        <div class="modal-card max-w-xl bg-slate-950 text-slate-100 border-emerald-500 font-mono">
+            <button onclick="closeModal('terminalModal')" class="modal-x">&times;</button>
+            <div class="flex items-center gap-2 pb-3 mb-3 border-b border-slate-800">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="text-xs text-slate-400 ml-2">mahfuz@baiust-cse:~ (Interactive CLI)</span>
+            </div>
+            <div id="termOutput" class="text-xs space-y-2 max-h-64 overflow-y-auto mb-3 text-slate-300">
+                <p class="text-emerald-400">Welcome to Kazi Mahfuz Islam's Interactive CLI v2.6!</p>
+                <p>Type a command below and press <strong>Enter</strong>: <span class="text-sky-400">help</span>, <span class="text-sky-400">skills</span>, <span class="text-sky-400">projects</span>, <span class="text-sky-400">languages</span>, <span class="text-sky-400">contact</span>, or <span class="text-sky-400">clear</span></p>
+            </div>
+            <form onsubmit="runTermCommand(event)" class="flex items-center gap-2 border-t border-slate-800 pt-2.5">
+                <span class="text-emerald-400 text-xs">$</span>
+                <input type="text" id="termInput" placeholder="Enter command (e.g., help)..." class="w-full bg-transparent text-xs text-white focus:outline-none">
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick Search Modal -->
+    <div id="searchModal" class="custom-modal" onclick="closeBg(event, 'searchModal')">
+        <div class="modal-card max-w-lg">
+            <button onclick="closeModal('searchModal')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-sky-500">Quick Search</span>
+            <h3 class="text-lg font-bold mt-1 mb-3">Jump to Any Architecture, ERD or Story</h3>
+            <input type="text" id="quickSearchInput" onkeyup="filterQuickLinks()" placeholder="Search projects, MySQL ERD, portal, consultancy..." class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm mb-3 focus:outline-none focus:border-sky-500">
+            <div id="quickLinksList" class="space-y-1.5 max-h-60 overflow-y-auto text-sm">
+                <button onclick="closeModal('searchModal'); openModal('mShopSense')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-sky-500/10 flex justify-between"><span>ShopSense &amp; ShopGuard</span><span class="text-xs font-mono text-sky-500">Architecture</span></button>
+                <button onclick="closeModal('searchModal'); openModal('mForklift')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-sky-500/10 flex justify-between"><span>Forklift Collision Avoidance</span><span class="text-xs font-mono text-sky-500">IoT / UWB</span></button>
+                <button onclick="closeModal('searchModal'); openModal('mDbms')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-sky-500/10 flex justify-between"><span>Student Management System (DBMS)</span><span class="text-xs font-mono text-emerald-400">MySQL ERD</span></button>
+                <button onclick="closeModal('searchModal'); openModal('mEasyPrep')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-sky-500/10 flex justify-between"><span>EasyPrep Course Platform</span><span class="text-xs font-mono text-indigo-400">Architecture</span></button>
+                <button onclick="closeModal('searchModal'); openModal('mNoticePortal')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-sky-500/10 flex justify-between"><span>Campus Notice &amp; Circular Portal</span><span class="text-xs font-mono text-sky-500">Portal</span></button>
+                <button onclick="closeModal('searchModal'); openModal('mFixPlus')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-sky-500/10 flex justify-between"><span>FixPlusBD Service Hub</span><span class="text-xs font-mono text-indigo-400">Web App</span></button>
+                <button onclick="closeModal('searchModal'); openModal('mCalc')" class="w-full text-left px-3 py-2 rounded-lg hover:bg-sky-500/10 flex justify-between"><span>Multi-Function Scientific Calculator</span><span class="text-xs font-mono text-emerald-400">C/C++</span></button>
             </div>
         </div>
     </div>
 
-    <div id="skillModal1" class="modal" onclick="closeBgModal(event, 'skillModal1')">
-        <div class="modal-card">
-            <span class="modal-close" onclick="closeModal('skillModal1')">&times;</span>
-            <span class="project-type">Technical Competency</span>
-            <h3>Core Programming Languages</h3>
-            <p>Strong command over structured and object-oriented programming paradigms with emphasis on memory efficiency and clean logic.</p>
-            <ul>
-                <li><strong>C++ (Primary):</strong> STL, OOP, File Streams, and Competitive Programming.</li>
-                <li><strong>Python:</strong> Scripting, Data Cleaning, Automation, and Analytical Reporting.</li>
-                <li><strong>SQL:</strong> Relational schema design, complex joins, and database querying.</li>
-            </ul>
+    <!-- Certificate Zoom Lightbox -->
+    <div id="certLightbox" class="custom-modal" onclick="closeBg(event, 'certLightbox')">
+        <div class="modal-card max-w-2xl text-center">
+            <button onclick="closeModal('certLightbox')" class="modal-x">&times;</button>
+            <img id="certZoomImg" src="" alt="Certificate" class="w-full max-h-[68vh] object-contain rounded-xl mb-4 border border-slate-700">
+            <h3 id="certZoomTitle" class="text-lg font-bold"></h3>
+            <p id="certZoomDesc" class="text-xs text-slate-400 mt-1"></p>
         </div>
     </div>
 
-    <div id="skillModal2" class="modal" onclick="closeBgModal(event, 'skillModal2')">
+    <!-- Executive Summary Modal -->
+    <div id="summaryModal" class="custom-modal" onclick="closeBg(event, 'summaryModal')">
         <div class="modal-card">
-            <span class="modal-close" onclick="closeModal('skillModal2')">&times;</span>
-            <span class="project-type">Technical Competency</span>
-            <h3>Data Engineering &amp; Systems</h3>
-            <p>Hands-on academic experience in structuring data workflows, network topologies, and version control.</p>
-            <ul>
-                <li><strong>Data Workflows:</strong> Extracting, transforming, and validating structured CSV/SQL datasets.</li>
-                <li><strong>Networking:</strong> Routing, switching, and subnetting labs using Cisco Packet Tracer.</li>
-                <li><strong>Version Control:</strong> Repository management and collaborative workflows via Git &amp; GitHub.</li>
+            <button onclick="closeModal('summaryModal')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-sky-500">Executive Summary</span>
+            <h3 class="text-xl font-bold mt-1 mb-2">Kazi Mahfuz Islam</h3>
+            <p class="text-xs text-slate-400 mb-3">Cumilla, Bangladesh · islammahfuz982@gmail.com · +880 1590-009362</p>
+            <ul class="text-sm space-y-2 list-disc pl-5 mb-5">
+                <li><strong>Education:</strong> B.Sc. in CSE (3rd Year, 2nd Semester), BAIUST | GPA 5.00 in SSC &amp; HSC.</li>
+                <li><strong>Core Focus:</strong> Web Development (HTML5, CSS3, Tailwind, JS) &amp; Database Management (MySQL).</li>
+                <li><strong>Projects:</strong> ShopSense &amp; ShopGuard, Forklift UWB Safety, Student DBMS, EasyPrep, Campus Notice &amp; Circular Portal, FixPlusBD, Scientific Calculator.</li>
+                <li><strong>Languages:</strong> Bangla, English, Hindi, Urdu, and German.</li>
+                <li><strong>Beyond Classroom:</strong> Student Visa Consultancy coordination, School-level junior mentoring, Club Executive &amp; Blood Donation Volunteer.</li>
             </ul>
-        </div>
-    </div>
-
-    <div id="skillModal3" class="modal" onclick="closeBgModal(event, 'skillModal3')">
-        <div class="modal-card">
-            <span class="modal-close" onclick="closeModal('skillModal3')">&times;</span>
-            <span class="project-type">Technical Competency</span>
-            <h3>Web Technologies &amp; UI/UX</h3>
-            <p>Passionate about crafting clean, accessible user interfaces backed by semantic web standards.</p>
-            <ul>
-                <li><strong>UI/UX Design:</strong> Wireframing, user flows, and interactive prototyping in Figma.</li>
-                <li><strong>Frontend Development:</strong> Semantic HTML5, CSS3 (Grid/Flexbox), and interactive JavaScript.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div id="projModal1" class="modal" onclick="closeBgModal(event, 'projModal1')">
-        <div class="modal-card">
-            <span class="modal-close" onclick="closeModal('projModal1')">&times;</span>
-            <span class="project-type">Case Study · C++ &amp; OOP</span>
-            <h3>Student Record Management System</h3>
-            <p>Designed to manage university student profiles efficiently using C++ Object-Oriented principles and binary file handling without external database dependencies.</p>
-            <ul>
-                <li>Supports Create, Read, Update, and Delete (CRUD) operations</li>
-                <li>Fast search indexing by Student ID and Department</li>
-                <li>Persistent binary file storage (`fstream`)</li>
-            </ul>
-            <div class="modal-actions">
-                <a href="https://github.com/islammahfuz982-byte" target="_blank" class="btn btn-primary">View on GitHub</a>
+            <div class="flex flex-wrap gap-3">
+                <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-emerald-500 text-white text-xs font-semibold"><i class="fas fa-print mr-1"></i> Print / Save PDF</button>
+                <a href="https://www.linkedin.com/in/mahfuz-islam-01b422280" target="_blank" class="px-4 py-2 rounded-lg bg-sky-500 text-white text-xs font-semibold">LinkedIn</a>
+                <a href="https://wa.me/8801590009362" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-semibold border border-slate-700">WhatsApp</a>
             </div>
         </div>
     </div>
 
-    <div id="projModal2" class="modal" onclick="closeBgModal(event, 'projModal2')">
+    <!-- Impact Story Modals for "Beyond The Classroom" -->
+    <div id="expConsultancy" class="custom-modal" onclick="closeBg(event, 'expConsultancy')">
         <div class="modal-card">
-            <span class="modal-close" onclick="closeModal('projModal2')">&times;</span>
-            <span class="project-type">Case Study · Data Engineering</span>
-            <h3>Automated Data Analysis &amp; Visualizer</h3>
-            <p>Developed during Python certification coursework to automate raw CSV dataset cleaning, anomaly detection, and statistical report generation.</p>
-            <ul>
-                <li>Automates null-value handling and column standardization</li>
-                <li>Reduces manual spreadsheet processing time significantly</li>
-                <li>Exports clean summary outputs for decision-making</li>
+            <button onclick="closeModal('expConsultancy')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-sky-400">Global Agency &amp; Student Counseling</span>
+            <h3 class="text-xl font-bold mt-1 mb-3">Student Visa Consultancy Experience</h3>
+            <p class="text-sm text-slate-400 mb-3">Worked closely with multiple education and student visa consultancy agencies, bridging aspiring students with international academic opportunities.</p>
+            <ul class="text-sm space-y-2 list-disc pl-5">
+                <li>Evaluated student academic profiles to recommend suitable universities and programs.</li>
+                <li>Assisted with digital document verification, SOP structuring, and application tracking.</li>
+                <li>Leveraged multilingual fluency (Bangla, English, Hindi, Urdu) to communicate clearly with diverse applicants and partners.</li>
             </ul>
-            <div class="modal-actions">
-                <a href="https://github.com/islammahfuz982-byte" target="_blank" class="btn btn-primary">View on GitHub</a>
+        </div>
+    </div>
+
+    <div id="expMentoring" class="custom-modal" onclick="closeBg(event, 'expMentoring')">
+        <div class="modal-card">
+            <button onclick="closeModal('expMentoring')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-amber-400">Academic Mentorship</span>
+            <h3 class="text-xl font-bold mt-1 mb-3">School-Level Junior Tutoring &amp; Guidance</h3>
+            <p class="text-sm text-slate-400 mb-3">Invested spare hours outside university classes to mentor school-level juniors in Mathematics, General Science, and ICT.</p>
+            <ul class="text-sm space-y-2 list-disc pl-5">
+                <li>Broke down complex mathematical and scientific concepts into simple, relatable real-life examples.</li>
+                <li>Guided juniors in building disciplined study routines and early curiosity toward computer programming.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="expLeadership" class="custom-modal" onclick="closeBg(event, 'expLeadership')">
+        <div class="modal-card">
+            <button onclick="closeModal('expLeadership')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-indigo-400">Team &amp; Club Leadership</span>
+            <h3 class="text-xl font-bold mt-1 mb-3">Group Project Lead &amp; BAIUST Computer Club</h3>
+            <ul class="text-sm space-y-2 list-disc pl-5">
+                <li>Led system architecture design, GitHub collaboration, and technical presentations for multi-member teams in IDP, Software Engineering, and Microprocessor courses.</li>
+                <li>Served as an Executive Member of BAIUST Computer Club, coordinating event logistics and workshops during CSE Fall Fest.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="expService" class="custom-modal" onclick="closeBg(event, 'expService')">
+        <div class="modal-card">
+            <button onclick="closeModal('expService')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-rose-400">Humanitarian &amp; Nation Serving</span>
+            <h3 class="text-xl font-bold mt-1 mb-3">Blood Donation &amp; Community Volunteering</h3>
+            <ul class="text-sm space-y-2 list-disc pl-5">
+                <li>Actively coordinated urgent blood donor matching for patients across Cumilla and nearby areas through voluntary blood donation groups.</li>
+                <li>Volunteered in numerous educational, youth welfare, and community programs with a commitment to serving people.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Skill Modals -->
+    <div id="skillModal1" class="custom-modal" onclick="closeBg(event, 'skillModal1')">
+        <div class="modal-card">
+            <button onclick="closeModal('skillModal1')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-sky-500">Database &amp; Programming</span>
+            <h3 class="text-xl font-bold mt-1 mb-3">MySQL, DBMS &amp; Core Languages</h3>
+            <ul class="text-sm space-y-2 list-disc pl-5">
+                <li><strong>MySQL &amp; Relational DBMS:</strong> ER diagram modeling, normalization (1NF–3NF), complex JOIN queries, subqueries, and relational integrity.</li>
+                <li><strong>C &amp; C++:</strong> Object-Oriented Programming, Data Structures, Algorithms, and binary file streams.</li>
+                <li><strong>Python:</strong> Certified in Python programming; used for data processing and automation.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="skillModal2" class="custom-modal" onclick="closeBg(event, 'skillModal2')">
+        <div class="modal-card">
+            <button onclick="closeModal('skillModal2')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-sky-500">Web &amp; Interface Design</span>
+            <h3 class="text-xl font-bold mt-1 mb-3">Web Development &amp; UI/UX Capabilities</h3>
+            <ul class="text-sm space-y-2 list-disc pl-5">
+                <li><strong>Modern Frontend:</strong> Semantic HTML5, CSS3, Tailwind CSS, responsive layouts, and interactive DOM components.</li>
+                <li><strong>UI/UX Prototyping:</strong> User flow design and wireframing in Figma for EdTech and university portals.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="skillModal3" class="custom-modal" onclick="closeBg(event, 'skillModal3')">
+        <div class="modal-card">
+            <button onclick="closeModal('skillModal3')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-sky-500">Hardware, Networks &amp; Mentoring</span>
+            <h3 class="text-xl font-bold mt-1 mb-3">IoT Systems &amp; People Leadership</h3>
+            <ul class="text-sm space-y-2 list-disc pl-5">
+                <li><strong>Embedded IoT:</strong> Arduino Uno, UWB distance modules, and Tinkercad circuit simulations.</li>
+                <li><strong>Networking:</strong> Subnetting, VLANs, and routing configurations in Cisco Packet Tracer.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PROJECT MODALS WITH SYSTEM ARCHITECTURE & ERD DIAGRAMS -->
+    <div id="mShopSense" class="custom-modal" onclick="closeBg(event, 'mShopSense')">
+        <div class="modal-card max-w-2xl">
+            <button onclick="closeModal('mShopSense')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-sky-500">Integrated Design Project (IDP)</span>
+            <h3 class="text-xl font-bold mt-1 mb-2">ShopSense &amp; ShopGuard — System Architecture</h3>
+            <p class="text-sm text-slate-400 mb-4">Dual-module smart retail ecosystem integrating customer footfall &amp; sales analytics (ShopSense) with automated loss-prevention alerts (ShopGuard).</p>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 mb-4 overflow-x-auto">
+                <div class="text-xs font-mono text-sky-400 mb-2"><i class="fas fa-sitemap mr-1"></i> End-to-End System Architecture</div>
+                <svg viewBox="0 0 620 130" class="w-full min-w-[500px] h-auto">
+                    <rect x="10" y="35" width="125" height="60" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="72" y="60" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">Store Sensors</text>
+                    <text x="72" y="78" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">&amp; POS Data</text>
+                    <line x1="135" y1="65" x2="170" y2="65" stroke="#38bdf8" stroke-width="2"/>
+                    <rect x="170" y="35" width="135" height="60" rx="10" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+                    <text x="237" y="60" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">Processing Core</text>
+                    <text x="237" y="78" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">Rule &amp; Flow Engine</text>
+                    <line x1="305" y1="50" x2="345" y2="32" stroke="#34d399" stroke-width="2"/>
+                    <line x1="305" y1="80" x2="345" y2="98" stroke="#f43f5e" stroke-width="2"/>
+                    <rect x="345" y="10" width="130" height="45" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+                    <text x="410" y="30" fill="#34d399" font-size="11" font-family="monospace" text-anchor="middle">ShopSense</text>
+                    <text x="410" y="45" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">Analytics DB</text>
+                    <rect x="345" y="75" width="130" height="45" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+                    <text x="410" y="95" fill="#fb7185" font-size="11" font-family="monospace" text-anchor="middle">ShopGuard</text>
+                    <text x="410" y="110" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">Security Trigger</text>
+                    <line x1="475" y1="32" x2="505" y2="55" stroke="#34d399" stroke-width="2"/>
+                    <line x1="475" y1="98" x2="505" y2="75" stroke="#f43f5e" stroke-width="2"/>
+                    <rect x="505" y="35" width="105" height="60" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="557" y="60" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">Manager</text>
+                    <text x="557" y="78" fill="#38bdf8" font-size="9" font-family="monospace" text-anchor="middle">Dashboard</text>
+                </svg>
+            </div>
+            <ul class="text-sm space-y-2 list-disc pl-5">
+                <li><strong>My Contribution:</strong> Designed end-to-end system architecture, data annotation workflows, and led team coordination.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="mForklift" class="custom-modal" onclick="closeBg(event, 'mForklift')">
+        <div class="modal-card max-w-2xl">
+            <button onclick="closeModal('mForklift')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-sky-500">Microprocessor &amp; IoT Sessional</span>
+            <h3 class="text-xl font-bold mt-1 mb-2">Edge-Processed Forklift Collision Avoidance</h3>
+            <p class="text-sm text-slate-400 mb-4">Real-time industrial safety architecture using Ultra-Wideband (UWB) &amp; ultrasonic sensors to prevent blind-spot collisions.</p>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 mb-4 overflow-x-auto">
+                <div class="text-xs font-mono text-sky-400 mb-2"><i class="fas fa-microchip mr-1"></i> Edge Hardware Architecture</div>
+                <svg viewBox="0 0 620 115" class="w-full min-w-[500px] h-auto">
+                    <rect x="10" y="25" width="130" height="65" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="75" y="52" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">UWB &amp; Ultrasonic</text>
+                    <text x="75" y="70" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">Proximity Sensors</text>
+                    <line x1="140" y1="57" x2="175" y2="57" stroke="#38bdf8" stroke-width="2"/>
+                    <rect x="175" y="25" width="135" height="65" rx="10" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+                    <text x="242" y="52" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">Arduino Uno</text>
+                    <text x="242" y="70" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">Edge Distance Calc</text>
+                    <line x1="310" y1="57" x2="345" y2="57" stroke="#38bdf8" stroke-width="2"/>
+                    <rect x="345" y="25" width="125" height="65" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="407" y="52" fill="#fbbf24" font-size="11" font-family="monospace" text-anchor="middle">Zone Check</text>
+                    <text x="407" y="70" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">&lt; 2m Danger</text>
+                    <line x1="470" y1="57" x2="505" y2="57" stroke="#f43f5e" stroke-width="2"/>
+                    <rect x="505" y="25" width="105" height="65" rx="10" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+                    <text x="557" y="52" fill="#fb7185" font-size="11" font-family="monospace" text-anchor="middle">Buzzer + LED</text>
+                    <text x="557" y="70" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">Instant Alert</text>
+                </svg>
             </div>
         </div>
     </div>
 
-    <div id="projModal3" class="modal" onclick="closeBgModal(event, 'projModal3')">
-        <div class="modal-card">
-            <span class="modal-close" onclick="closeModal('projModal3')">&times;</span>
-            <span class="project-type">Case Study · IoT &amp; Embedded Systems</span>
-            <h3>Forklift Collision Avoidance System</h3>
-            <p>An edge-processed industrial safety prototype built for Microprocessor Sessional coursework using Ultra-Wideband (UWB) and proximity sensors to prevent blind-spot accidents.</p>
-            <ul>
-                <li>Real-time obstacle distance calculation and threshold triggers</li>
-                <li>Circuit simulation and prototyping on Arduino Uno &amp; Tinkercad</li>
-                <li>Low-latency edge alert system without cloud dependency</li>
-            </ul>
-            <div class="modal-actions">
-                <a href="https://github.com/islammahfuz982-byte" target="_blank" class="btn btn-primary">View on GitHub</a>
+    <div id="mDbms" class="custom-modal" onclick="closeBg(event, 'mDbms')">
+        <div class="modal-card max-w-2xl">
+            <button onclick="closeModal('mDbms')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-emerald-400">Database Management Systems (MySQL)</span>
+            <h3 class="text-xl font-bold mt-1 mb-2">Student Management System — Relational ERD</h3>
+            <p class="text-sm text-slate-400 mb-4">Normalized 3NF MySQL relational database engineered to manage students, courses, enrollments, and academic results with zero redundancy.</p>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 mb-4 overflow-x-auto">
+                <div class="text-xs font-mono text-emerald-400 mb-2"><i class="fas fa-project-diagram mr-1"></i> Entity-Relationship Diagram (ERD)</div>
+                <svg viewBox="0 0 620 135" class="w-full min-w-[500px] h-auto">
+                    <rect x="10" y="25" width="130" height="80" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+                    <text x="75" y="46" fill="#34d399" font-size="11" font-family="monospace" text-anchor="middle">STUDENTS</text>
+                    <text x="75" y="64" fill="#f8fafc" font-size="9" font-family="monospace" text-anchor="middle">PK: student_id</text>
+                    <text x="75" y="78" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">name, dept, batch</text>
+                    <text x="75" y="92" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">email, phone</text>
+                    <line x1="140" y1="65" x2="175" y2="65" stroke="#34d399" stroke-width="2"/>
+                    <rect x="175" y="25" width="135" height="80" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="242" y="46" fill="#38bdf8" font-size="11" font-family="monospace" text-anchor="middle">ENROLLMENTS</text>
+                    <text x="242" y="64" fill="#f8fafc" font-size="9" font-family="monospace" text-anchor="middle">PK: enroll_id</text>
+                    <text x="242" y="78" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">FK: student_id</text>
+                    <text x="242" y="92" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">FK: course_id</text>
+                    <line x1="310" y1="65" x2="345" y2="65" stroke="#38bdf8" stroke-width="2"/>
+                    <rect x="345" y="25" width="125" height="80" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+                    <text x="407" y="46" fill="#818cf8" font-size="11" font-family="monospace" text-anchor="middle">COURSES</text>
+                    <text x="407" y="64" fill="#f8fafc" font-size="9" font-family="monospace" text-anchor="middle">PK: course_id</text>
+                    <text x="407" y="78" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">title, credits</text>
+                    <text x="407" y="92" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">FK: faculty_id</text>
+                    <line x1="470" y1="65" x2="505" y2="65" stroke="#fbbf24" stroke-width="2"/>
+                    <rect x="505" y="25" width="105" height="80" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+                    <text x="557" y="46" fill="#fbbf24" font-size="11" font-family="monospace" text-anchor="middle">RESULTS</text>
+                    <text x="557" y="64" fill="#f8fafc" font-size="9" font-family="monospace" text-anchor="middle">FK: enroll_id</text>
+                    <text x="557" y="78" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">marks, gpa</text>
+                    <text x="557" y="92" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">SQL Reports</text>
+                </svg>
             </div>
         </div>
     </div>
 
-    <div id="eduModal1" class="modal" onclick="closeBgModal(event, 'eduModal1')">
-        <div class="modal-card">
-            <span class="modal-close" onclick="closeModal('eduModal1')">&times;</span>
-            <span class="project-type">Undergraduate Studies</span>
-            <h3>B.Sc. in Computer Science &amp; Engineering</h3>
-            <p><strong>Institution:</strong> Bangladesh Army International University of Science and Technology (BAIUST), Cumilla.</p>
-            <ul>
-                <li><strong>Current Status:</strong> 3rd Year, 2nd Semester (Session 2024–Present)</li>
-                <li><strong>Key Coursework:</strong> Data Structures &amp; Algorithms, Database Management Systems, Data Communication, Web Technologies, Microprocessors.</li>
-            </ul>
+    <div id="mEasyPrep" class="custom-modal" onclick="closeBg(event, 'mEasyPrep')">
+        <div class="modal-card max-w-2xl">
+            <button onclick="closeModal('mEasyPrep')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-indigo-400">Software Engineering Project</span>
+            <h3 class="text-xl font-bold mt-1 mb-2">EasyPrep — Freemium EdTech Architecture</h3>
+            <p class="text-sm text-slate-400 mb-4">Dual-tier course-selling and learning platform enabling free access to foundational courses alongside structured premium tracks.</p>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 mb-4 overflow-x-auto">
+                <div class="text-xs font-mono text-indigo-400 mb-2"><i class="fas fa-sitemap mr-1"></i> Platform System Architecture</div>
+                <svg viewBox="0 0 620 115" class="w-full min-w-[500px] h-auto">
+                    <rect x="10" y="30" width="120" height="55" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="70" y="62" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">Learner Portal</text>
+                    <line x1="130" y1="57" x2="175" y2="57" stroke="#38bdf8" stroke-width="2"/>
+                    <rect x="175" y="30" width="130" height="55" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+                    <text x="240" y="62" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">Course Catalog</text>
+                    <line x1="305" y1="45" x2="350" y2="30" stroke="#34d399" stroke-width="2"/>
+                    <line x1="305" y1="70" x2="350" y2="85" stroke="#fbbf24" stroke-width="2"/>
+                    <rect x="350" y="10" width="135" height="40" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+                    <text x="417" y="34" fill="#34d399" font-size="10" font-family="monospace" text-anchor="middle">Free Courses (Open)</text>
+                    <rect x="350" y="65" width="135" height="40" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+                    <text x="417" y="89" fill="#fbbf24" font-size="10" font-family="monospace" text-anchor="middle">Premium Checkout</text>
+                    <line x1="485" y1="30" x2="515" y2="48" stroke="#34d399" stroke-width="2"/>
+                    <line x1="485" y1="85" x2="515" y2="67" stroke="#fbbf24" stroke-width="2"/>
+                    <rect x="515" y="30" width="95" height="55" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="562" y="62" fill="#38bdf8" font-size="10" font-family="monospace" text-anchor="middle">Dashboard</text>
+                </svg>
+            </div>
         </div>
     </div>
 
-    <div id="eduModal2" class="modal" onclick="closeBgModal(event, 'eduModal2')">
-        <div class="modal-card">
-            <span class="modal-close" onclick="closeModal('eduModal2')">&times;</span>
-            <span class="project-type">Higher Secondary Education</span>
-            <h3>Higher Secondary Certificate (HSC)</h3>
-            <p><strong>Institution:</strong> Cumilla Government College</p>
-            <ul>
-                <li><strong>Group:</strong> Science | <strong>Passing Year:</strong> 2021</li>
-                <li><strong>Achievement:</strong> Achieved highest distinction with <strong>GPA 5.00</strong>.</li>
-            </ul>
+    <div id="mNoticePortal" class="custom-modal" onclick="closeBg(event, 'mNoticePortal')">
+        <div class="modal-card max-w-2xl">
+            <button onclick="closeModal('mNoticePortal')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-sky-500">University Web Portal &amp; DBMS</span>
+            <h3 class="text-xl font-bold mt-1 mb-2">Campus Notice &amp; Circular Portal — Architecture</h3>
+            <p class="text-sm text-slate-400 mb-4">Centralized web portal replacing scattered paper notices with searchable, department-filtered digital circulars and PDF attachments.</p>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 mb-4 overflow-x-auto">
+                <div class="text-xs font-mono text-sky-400 mb-2"><i class="fas fa-sitemap mr-1"></i> Portal Architecture &amp; Database Flow</div>
+                <svg viewBox="0 0 620 125" class="w-full min-w-[500px] h-auto">
+                    <rect x="10" y="30" width="125" height="65" rx="10" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+                    <text x="72" y="56" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">Admin / Dept</text>
+                    <text x="72" y="74" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">Publish Circular</text>
+                    <line x1="135" y1="62" x2="175" y2="62" stroke="#818cf8" stroke-width="2"/>
+                    <rect x="175" y="30" width="135" height="65" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+                    <text x="242" y="56" fill="#34d399" font-size="11" font-family="monospace" text-anchor="middle">MySQL Notices</text>
+                    <text x="242" y="74" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">Dept, Date, PDF URL</text>
+                    <line x1="310" y1="62" x2="350" y2="62" stroke="#34d399" stroke-width="2"/>
+                    <rect x="350" y="30" width="125" height="65" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="412" y="56" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">Filter &amp; Search</text>
+                    <text x="412" y="74" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">Exam / Event / Lab</text>
+                    <line x1="475" y1="62" x2="510" y2="62" stroke="#38bdf8" stroke-width="2"/>
+                    <rect x="510" y="30" width="100" height="65" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="560" y="56" fill="#38bdf8" font-size="11" font-family="monospace" text-anchor="middle">Student</text>
+                    <text x="560" y="74" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">Live Feed</text>
+                </svg>
+            </div>
         </div>
     </div>
 
-    <div id="eduModal3" class="modal" onclick="closeBgModal(event, 'eduModal3')">
-        <div class="modal-card">
-            <span class="modal-close" onclick="closeModal('eduModal3')">&times;</span>
-            <span class="project-type">Secondary Education</span>
-            <h3>Secondary School Certificate (SSC)</h3>
-            <p><strong>Institution:</strong> Cumilla High School</p>
-            <ul>
-                <li><strong>Group:</strong> Science | <strong>Passing Year:</strong> 2019</li>
-                <li><strong>Achievement:</strong> Achieved highest distinction with <strong>GPA 5.00</strong>.</li>
-            </ul>
+    <div id="mFixPlus" class="custom-modal" onclick="closeBg(event, 'mFixPlus')">
+        <div class="modal-card max-w-2xl">
+            <button onclick="closeModal('mFixPlus')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-indigo-400">Web Technologies Project</span>
+            <h3 class="text-xl font-bold mt-1 mb-2">FixPlusBD — On-Demand Service Architecture</h3>
+            <p class="text-sm text-slate-400 mb-4">Localized service booking web platform connecting users with verified technicians for electrical, appliance, and IT repairs.</p>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 mb-4 overflow-x-auto">
+                <div class="text-xs font-mono text-indigo-400 mb-2"><i class="fas fa-sitemap mr-1"></i> Service Booking Flow</div>
+                <svg viewBox="0 0 620 100" class="w-full min-w-[500px] h-auto">
+                    <rect x="10" y="22" width="130" height="55" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="75" y="54" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">Select Service</text>
+                    <line x1="140" y1="50" x2="175" y2="50" stroke="#38bdf8" stroke-width="2"/>
+                    <rect x="175" y="22" width="130" height="55" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+                    <text x="240" y="54" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">Schedule Slot</text>
+                    <line x1="305" y1="50" x2="340" y2="50" stroke="#818cf8" stroke-width="2"/>
+                    <rect x="340" y="22" width="130" height="55" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+                    <text x="405" y="54" fill="#34d399" font-size="11" font-family="monospace" text-anchor="middle">Assign Tech</text>
+                    <line x1="470" y1="50" x2="505" y2="50" stroke="#34d399" stroke-width="2"/>
+                    <rect x="505" y="22" width="105" height="55" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="557" y="54" fill="#38bdf8" font-size="11" font-family="monospace" text-anchor="middle">Completion</text>
+                </svg>
+            </div>
         </div>
     </div>
 
+    <div id="mCalc" class="custom-modal" onclick="closeBg(event, 'mCalc')">
+        <div class="modal-card max-w-2xl">
+            <button onclick="closeModal('mCalc')" class="modal-x">&times;</button>
+            <span class="font-mono text-xs text-emerald-400">1st Year, 1st Semester Foundation Project</span>
+            <h3 class="text-xl font-bold mt-1 mb-2">Multi-Function Scientific Calculator</h3>
+            <p class="text-sm text-slate-400 mb-4">Built in my 1st Year, 1st Semester—turning mathematical formulas into a structured, error-handled C/C++ computational engine.</p>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 mb-4 overflow-x-auto">
+                <div class="text-xs font-mono text-emerald-400 mb-2"><i class="fas fa-calculator mr-1"></i> Execution Logic</div>
+                <svg viewBox="0 0 620 100" class="w-full min-w-[500px] h-auto">
+                    <rect x="10" y="22" width="135" height="55" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+                    <text x="77" y="54" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">Operator Menu</text>
+                    <line x1="145" y1="50" x2="185" y2="50" stroke="#34d399" stroke-width="2"/>
+                    <rect x="185" y="22" width="150" height="55" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="260" y="54" fill="#f8fafc" font-size="11" font-family="monospace" text-anchor="middle">Math.h &amp; Validation</text>
+                    <line x1="335" y1="50" x2="375" y2="50" stroke="#38bdf8" stroke-width="2"/>
+                    <rect x="375" y="22" width="230" height="55" rx="8" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+                    <text x="490" y="54" fill="#818cf8" font-size="11" font-family="monospace" text-anchor="middle">Precision Output Display</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lenis Smooth Scroll, GSAP, ScrollTrigger & Typed.js -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <script src="script.js"></script>
 </body>
 </html>
